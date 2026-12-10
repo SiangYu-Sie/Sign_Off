@@ -1,0 +1,63 @@
+@ApprovalFlow.Web_HostAddress = http://localhost:5099
+
+GET {{ApprovalFlow.Web_HostAddress}}/health/live
+
+###
+
+GET {{ApprovalFlow.Web_HostAddress}}/api/system/info
+Accept: application/json
+
+###
+
+GET {{ApprovalFlow.Web_HostAddress}}/api/request-types
+Accept: application/json
+Authorization: Bearer {{$processEnv APPROVALFLOW_ACCESS_TOKEN}}
+
+###
+
+GET {{ApprovalFlow.Web_HostAddress}}/api/me
+Accept: application/json
+Authorization: Bearer {{$processEnv APPROVALFLOW_ACCESS_TOKEN}}
+
+###
+
+GET {{ApprovalFlow.Web_HostAddress}}/api/admin/organization-units
+Accept: application/json
+Authorization: Bearer {{$processEnv APPROVALFLOW_ADMIN_ACCESS_TOKEN}}
+
+###
+
+POST {{ApprovalFlow.Web_HostAddress}}/api/leave-requests
+Content-Type: application/json
+Authorization: Bearer {{$processEnv APPROVALFLOW_ACCESS_TOKEN}}
+
+{
+  "leaveType": "Sick",
+  "startAt": "2026-07-27T09:00:00+08:00",
+  "endAt": "2026-07-27T18:00:00+08:00",
+  "reason": "身體不適",
+  "delegateUserId": "00000000-0000-0000-0000-000000000000"
+}
+
+###
+
+POST {{ApprovalFlow.Web_HostAddress}}/api/purchase-requests
+Content-Type: application/json
+Authorization: Bearer {{$processEnv APPROVALFLOW_ACCESS_TOKEN}}
+
+{
+  "purpose": "開發設備汰換",
+  "requiredDate": "2026-08-15",
+  "vendorName": "範例供應商",
+  "items": [
+    {
+      "name": "筆記型電腦",
+      "specification": "32GB RAM",
+      "quantity": 2,
+      "unit": "台",
+      "unitPrice": 32000
+    }
+  ]
+}
+
+###

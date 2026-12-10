@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Attendance.Mobile.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Canvas}">
+    <ScrollView>
+        <VerticalStackLayout Padding="22,20,22,30" Spacing="20">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="DALI  /  PEOPLE" Style="{StaticResource Eyebrow}" TextColor="{StaticResource Teal}" />
+                    <Label Text="早安，雅婷" FontFamily="OpenSansSemibold" FontSize="25" />
+                    <Label x:Name="TodayLabel" Style="{StaticResource MutedText}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource GoldSoft}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12" Padding="11,7" VerticalOptions="Start">
+                    <Label Text="設計預覽" FontFamily="OpenSansSemibold" FontSize="11" TextColor="{StaticResource InkSoft}" />
+                </Border>
+            </Grid>
+
+            <Border BackgroundColor="{StaticResource Ink}" StrokeThickness="0" StrokeShape="RoundRectangle 26" Padding="20">
+                <VerticalStackLayout Spacing="18">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="TODAY / 出勤狀態" Style="{StaticResource Eyebrow}" TextColor="#A8C7C2" />
+                            <Label Text="上班已記錄" FontFamily="OpenSansSemibold" FontSize="21" TextColor="White" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" BackgroundColor="#244B55" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,6" VerticalOptions="Start">
+                            <Label Text="未配對 1 筆" FontSize="11" TextColor="#F4C7B8" />
+                        </Border>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.RowSpan="3" Spacing="7">
+                            <Border WidthRequest="12" HeightRequest="12" BackgroundColor="{StaticResource TealBright}" StrokeThickness="0" StrokeShape="Ellipse" HorizontalOptions="Start" />
+                            <Label Text="上班打卡" FontSize="12" TextColor="#B7CCC8" />
+                            <Label Text="08:58" FontFamily="OpenSansSemibold" FontSize="25" TextColor="White" />
+                        </VerticalStackLayout>
+                        <BoxView Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" WidthRequest="1" BackgroundColor="#41616A" VerticalOptions="Fill" />
+                        <VerticalStackLayout Grid.Column="2" Grid.RowSpan="3" Spacing="7">
+                            <Border WidthRequest="12" HeightRequest="12" BackgroundColor="#F3C6B7" StrokeThickness="0" StrokeShape="Ellipse" HorizontalOptions="Start" />
+                            <Label Text="下班打卡" FontSize="12" TextColor="#B7CCC8" />
+                            <Label Text="尚未打卡" FontFamily="OpenSansSemibold" FontSize="18" TextColor="White" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Button Text="查看出勤紀錄" Style="{StaticResource QuietButton}" Clicked="OnAttendanceClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="快速申請" Style="{StaticResource SectionTitle}" />
+                <Button Grid.Column="1" Text="全部表單 →" Style="{StaticResource OutlineButton}" FontSize="12" Padding="12,7" MinimumHeightRequest="40" Clicked="OnRequestsClicked" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="11" RowSpacing="11">
+                <Button Text="請假申請" Style="{StaticResource OutlineButton}" HorizontalOptions="Fill" Clicked="OnLeaveClicked" />
+                <Button Grid.Column="1" Text="加班申請" Style="{StaticResource OutlineButton}" HorizontalOptions="Fill" Clicked="OnOvertimeClicked" />
+                <Button Grid.Row="1" Text="出差申請" Style="{StaticResource OutlineButton}" HorizontalOptions="Fill" Clicked="OnTravelClicked" />
+                <Button Grid.Row="1" Grid.Column="1" Text="補登打卡" Style="{StaticResource OutlineButton}" HorizontalOptions="Fill" Clicked="OnCorrectionClicked" />
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Padding="17">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13">
+                    <Border WidthRequest="42" HeightRequest="42" BackgroundColor="{StaticResource Mint}" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Center">
+                        <Label Text="2" FontFamily="OpenSansSemibold" FontSize="18" TextColor="{StaticResource Teal}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="待我簽核" FontFamily="OpenSansSemibold" FontSize="15" />
+                        <Label Text="有 2 件申請正在等候處理" Style="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" Text="查看" Style="{StaticResource OutlineButton}" Padding="12,7" MinimumHeightRequest="40" VerticalOptions="Center" Clicked="OnApprovalsClicked" />
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource GoldSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="14">
+                <Label Text="預覽資料｜打卡、送件與簽核操作目前不會寫入正式系統。App 登入與 API 串接會在 Entra 安全登入完成後啟用。" FontSize="12" TextColor="{StaticResource InkSoft}" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

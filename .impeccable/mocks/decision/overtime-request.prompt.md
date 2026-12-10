@@ -1,0 +1,7 @@
+# Overtime request prompt provenance
+
+Generated with the image generation tool on 2026-11-08.
+
+Prompt:
+
+> Create a high-fidelity 1440x1000 desktop web-app screenshot of an employee filling an overtime request in a redesigned Traditional Chinese internal attendance and approval system. This is the fourth screen in the same coherent design language: timetable precision and operational routing, not generic SaaS. Warm-neutral white #F5F6F1, forest ink #263731, signal green #2C7A61, muted brass #C69B4C, restrained terracotta #B85A43; hairline dividers, flat surfaces, minimal shadows, no blue, no gradients, no left sidebar, no rounded card grid, no old system design. Full-width top bar with plain company wordmark '大量先進智能', horizontal nav '工作台', '我的申請', '待我簽核', '出勤紀錄', '人資作業'. Main title '新增差勤申請'. A compact horizontal choice row for request type with '請假', '加班', '出差', '補卡／出勤更正'; active tab '加班'. Main form on left 68% and a quiet context area on right 32% separated by a thin rule. Form fields: '申請日期', '預計開始時間', '預計結束時間', '申請原因', optional attachment. Use a clear chronological time input pair and no auto-calculated payroll/overtime pay. Context area shows '簽核流程' with exactly '申請人 → 直屬主管 → 完成' and a note '送出後由直屬主管簽核'. Main action button '儲存草稿' and primary '送出申請'. Include tiny '示意資料' label and generic '示範員工' identity only. Do not invent company rules, approval levels, working-hour calculations, budgets, or salary details. Keep exact readable Traditional Chinese UI text, generous hierarchy, professional and immediately usable.

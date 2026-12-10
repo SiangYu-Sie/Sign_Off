@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="Attendance.Mobile.AppShell"
+      xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:local="clr-namespace:Attendance.Mobile"
+      FlyoutBehavior="Disabled"
+      Shell.NavBarIsVisible="False">
+    <TabBar Route="main">
+        <ShellContent Title="首頁" ContentTemplate="{DataTemplate local:MainPage}" Route="home" />
+        <ShellContent Title="出勤" ContentTemplate="{DataTemplate local:AttendancePage}" Route="attendance" />
+        <ShellContent Title="申請" ContentTemplate="{DataTemplate local:RequestsPage}" Route="requests" />
+        <ShellContent Title="待辦" ContentTemplate="{DataTemplate local:ApprovalsPage}" Route="approvals" />
+    </TabBar>
+</Shell>

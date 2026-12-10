@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Attendance.Mobile.ApplicationFormPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Canvas}">
+    <ScrollView>
+        <VerticalStackLayout Padding="22,16,22,30" Spacing="18">
+            <Button Text="← 返回表單列表" Style="{StaticResource OutlineButton}" HorizontalOptions="Start" Padding="12,7" MinimumHeightRequest="40" Clicked="OnBackClicked" />
+            <VerticalStackLayout Spacing="5">
+                <Label Text="NEW REQUEST / 預覽填寫" Style="{StaticResource Eyebrow}" TextColor="{StaticResource Teal}" />
+                <Label x:Name="FormTitle" Text="申請表單" FontFamily="OpenSansSemibold" FontSize="25" />
+                <Label x:Name="FormDescription" Style="{StaticResource MutedText}" />
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="{StaticResource GoldSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="13">
+                <Label Text="介面預覽：目前不會儲存草稿或送出正式案件。送出後的簽核路線由系統依表單預設流程派送。" FontSize="12" TextColor="{StaticResource InkSoft}" />
+            </Border>
+
+            <VerticalStackLayout x:Name="FormFields" Spacing="14" />
+
+            <VerticalStackLayout Spacing="10">
+                <Button Text="儲存草稿" Style="{StaticResource QuietButton}" Clicked="OnSaveDraftClicked" />
+                <Button Text="確認送出" Clicked="OnSubmitClicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

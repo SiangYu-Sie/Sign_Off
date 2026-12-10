@@ -1,0 +1,67 @@
+.request-lifecycle {
+  margin-top: 22px;
+  padding: 24px 28px;
+  border-left: 4px solid var(--amber);
+}
+
+.request-lifecycle h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+
+.request-lifecycle > p,
+.request-lifecycle form {
+  max-width: 72ch;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.request-lifecycle .field {
+  margin: 18px 0;
+}
+
+.request-lifecycle .field label {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.request-lifecycle .button {
+  margin: 0 8px 8px 0;
+}
+
+.request-lifecycle .lifecycle-message {
+  color: var(--red);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.request-lifecycle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.withdrawal-record {
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--amber);
+  background: var(--amber-soft);
+  color: #78350f;
+  overflow-wrap: anywhere;
+}
+
+.withdrawal-record h3 {
+  margin: 0 0 6px;
+  color: #78350f;
+}
+
+.withdrawal-record p {
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .request-lifecycle {
+    padding: 16px;
+  }
+}

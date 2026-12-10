@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Attendance.Mobile.AttendancePage"
+             Title="出勤"
+             BackgroundColor="{StaticResource Canvas}">
+    <ScrollView>
+        <VerticalStackLayout Padding="22,20,22,30" Spacing="18">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="ATTENDANCE / 出勤" Style="{StaticResource Eyebrow}" TextColor="{StaticResource Teal}" />
+                <Label Text="出勤紀錄" FontFamily="OpenSansSemibold" FontSize="26" />
+                <Label Text="查看打卡配對與近期紀錄" Style="{StaticResource MutedText}" />
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="{StaticResource Ink}" StrokeThickness="0" StrokeShape="RoundRectangle 24" Padding="18">
+                <VerticalStackLayout Spacing="15">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="今日打卡" FontFamily="OpenSansSemibold" FontSize="18" TextColor="White" />
+                            <Label Text="範例紀錄 · 未配對 1 筆" FontSize="12" TextColor="#B7CCC8" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" BackgroundColor="#244B55" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,6" VerticalOptions="Start">
+                            <Label Text="固定日班" FontSize="11" TextColor="#D6EAE6" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="上班打卡" BackgroundColor="{StaticResource TealBright}" Clicked="OnClockInClicked" />
+                        <Button Grid.Column="1" Text="下班打卡" BackgroundColor="#244B55" TextColor="White" Clicked="OnClockOutClicked" />
+                    </Grid>
+                    <Label Text="預覽操作不會新增正式打卡，也不會讀取 GPS 定位。" FontSize="11" TextColor="#B7CCC8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="11">
+                <Border Style="{StaticResource Card}" Padding="15">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="本期已打卡" Style="{StaticResource MutedText}" />
+                        <HorizontalStackLayout Spacing="5" VerticalOptions="End">
+                            <Label Text="18" FontFamily="OpenSansSemibold" FontSize="27" TextColor="{StaticResource Teal}" />
+                            <Label Text="天" FontSize="12" TextColor="{StaticResource Muted}" VerticalOptions="End" Margin="0,0,0,4" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource CoralSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="15">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="未配對事件" Style="{StaticResource MutedText}" />
+                        <HorizontalStackLayout Spacing="5" VerticalOptions="End">
+                            <Label Text="1" FontFamily="OpenSansSemibold" FontSize="27" TextColor="{StaticResource Coral}" />
+                            <Label Text="筆待確認" FontSize="12" TextColor="{StaticResource InkSoft}" VerticalOptions="End" Margin="0,0,0,4" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="近期紀錄" Style="{StaticResource SectionTitle}" />
+                <Label Grid.Column="1" Text="範例資料" Style="{StaticResource MutedText}" VerticalOptions="Center" />
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Border WidthRequest="11" HeightRequest="11" BackgroundColor="{StaticResource Coral}" StrokeThickness="0" StrokeShape="Ellipse" />
+                        <BoxView WidthRequest="2" HeightRequest="26" BackgroundColor="{StaticResource Line}" HorizontalOptions="Center" />
+                        <Border WidthRequest="11" HeightRequest="11" BackgroundColor="{StaticResource Line}" StrokeThickness="0" StrokeShape="Ellipse" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="上班打卡" FontFamily="OpenSansSemibold" FontSize="14" />
+                            <Label Text="08:58 · 範例資料" Style="{StaticResource MutedText}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="下班打卡" FontFamily="OpenSansSemibold" FontSize="14" TextColor="{StaticResource Muted}" />
+                            <Label Text="尚無配對紀錄" Style="{StaticResource MutedText}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                    <Border Grid.Column="2" BackgroundColor="{StaticResource CoralSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="9,6" VerticalOptions="Start">
+                        <Label Text="未配對" FontSize="11" TextColor="{StaticResource Coral}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="16">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="10">
+                    <Label Text="11/06（五）" FontFamily="OpenSansSemibold" FontSize="14" />
+                    <Label Grid.Column="1" Text="已配對" FontSize="11" TextColor="{StaticResource Teal}" />
+                    <Label Grid.Row="1" Grid.ColumnSpan="2" Text="上班 08:54     ·     下班 17:32" Style="{StaticResource MutedText}" />
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource Mint}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="14">
+                <Label Text="異常提示只針對已有打卡但上下班未配對的紀錄；整天沒有打卡的日期目前不列入異常。" FontSize="12" TextColor="{StaticResource InkSoft}" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

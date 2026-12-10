@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="Ink">#102A36</Color>
+    <Color x:Key="InkSoft">#36515D</Color>
+    <Color x:Key="Teal">#156B64</Color>
+    <Color x:Key="TealBright">#47A99A</Color>
+    <Color x:Key="Mint">#DAEFEB</Color>
+    <Color x:Key="Canvas">#F4F5F1</Color>
+    <Color x:Key="Paper">#FFFFFF</Color>
+    <Color x:Key="Line">#DEE5E2</Color>
+    <Color x:Key="Muted">#71817E</Color>
+    <Color x:Key="Coral">#D66F57</Color>
+    <Color x:Key="CoralSoft">#F9E9E4</Color>
+    <Color x:Key="GoldSoft">#F5EEDB</Color>
+
+    <Color x:Key="Primary">#156B64</Color>
+    <Color x:Key="PrimaryDark">#47A99A</Color>
+    <Color x:Key="PrimaryDarkText">#102A36</Color>
+    <Color x:Key="Secondary">#DAEFEB</Color>
+    <Color x:Key="SecondaryDarkText">#47A99A</Color>
+    <Color x:Key="Tertiary">#D66F57</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#102A36</Color>
+    <Color x:Key="MidnightBlue">#102A36</Color>
+    <Color x:Key="OffBlack">#102A36</Color>
+    <Color x:Key="Magenta">#156B64</Color>
+    <Color x:Key="Gray100">#F4F5F1</Color>
+    <Color x:Key="Gray200">#DEE5E2</Color>
+    <Color x:Key="Gray300">#C4CFCA</Color>
+    <Color x:Key="Gray400">#9BAAA4</Color>
+    <Color x:Key="Gray500">#71817E</Color>
+    <Color x:Key="Gray600">#526460</Color>
+    <Color x:Key="Gray900">#102A36</Color>
+    <Color x:Key="Gray950">#081B23</Color>
+</ResourceDictionary>

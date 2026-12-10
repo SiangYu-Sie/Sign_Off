@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+TestResults/
+*.user
+*.suo
+*.log
+appsettings.Production.json
+**/App_Data/
+**/ClientApp/node_modules/
+**/ClientApp/.vite/
+artifacts/releases/
+Attendance.Mobile/artifacts/
+公司成員/

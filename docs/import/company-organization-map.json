@@ -1,0 +1,27 @@
+{
+  "sourceFile": "大量先進智能組織圖20260629.pdf",
+  "codesAreProposed": true,
+  "nodes": [
+    { "code": "TLS-GM", "name": "總經理室", "parentCode": null, "aliases": [] },
+    { "code": "TLS-AUDIT", "name": "稽核室", "parentCode": "TLS-GM", "aliases": [], "parentNeedsConfirmation": true },
+    { "code": "TLS-SALES", "name": "營業處", "parentCode": "TLS-GM", "aliases": ["業務處"] },
+    { "code": "TLS-RD", "name": "研發處", "parentCode": "TLS-GM", "aliases": [] },
+    { "code": "TLS-OPS", "name": "運營處", "parentCode": "TLS-GM", "aliases": [] },
+    { "code": "TLS-ADMIN", "name": "管理處", "parentCode": "TLS-GM", "aliases": [] },
+    { "code": "TLS-SALES-DEPT", "name": "營業部", "parentCode": "TLS-SALES", "aliases": ["業務部"] },
+    { "code": "TLS-SERVICE", "name": "售服部", "parentCode": "TLS-SALES", "aliases": [] },
+    { "code": "TLS-PROJECT", "name": "專案部", "parentCode": "TLS-SALES", "aliases": [] },
+    { "code": "TLS-SOFTWARE", "name": "軟體開發部", "parentCode": "TLS-RD", "aliases": [] },
+    { "code": "TLS-MECHANICAL", "name": "機構設計部", "parentCode": "TLS-RD", "aliases": [] },
+    { "code": "TLS-OPTICS", "name": "光學部", "parentCode": "TLS-RD", "aliases": [] },
+    { "code": "TLS-NORTH", "name": "北區", "parentCode": "TLS-OPS", "aliases": [] },
+    { "code": "TLS-SOUTH", "name": "南區", "parentCode": "TLS-OPS", "aliases": [] },
+    { "code": "TLS-MATERIAL", "name": "資材部", "parentCode": "TLS-NORTH", "aliases": [] },
+    { "code": "TLS-MFG", "name": "製造工程部", "parentCode": "TLS-NORTH", "aliases": [] },
+    { "code": "TLS-QA", "name": "品保部", "parentCode": "TLS-NORTH", "aliases": [] },
+    { "code": "TLS-SOUTH-MFG", "name": "南區製造工程部", "parentCode": "TLS-SOUTH", "aliases": [] },
+    { "code": "TLS-SOUTH-SERVICE", "name": "南區售服部", "parentCode": "TLS-SOUTH", "aliases": [] },
+    { "code": "TLS-ADMIN-DEPT", "name": "管理部", "parentCode": "TLS-ADMIN", "aliases": [] },
+    { "code": "TLS-FINANCE", "name": "財務部", "parentCode": "TLS-ADMIN", "aliases": [] }
+  ]
+}

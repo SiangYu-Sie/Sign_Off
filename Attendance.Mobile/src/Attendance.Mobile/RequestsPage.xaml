@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Attendance.Mobile.RequestsPage"
+             Title="申請"
+             BackgroundColor="{StaticResource Canvas}">
+    <ScrollView>
+        <VerticalStackLayout Padding="22,20,22,30" Spacing="17">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="REQUESTS / 申請" Style="{StaticResource Eyebrow}" TextColor="{StaticResource Teal}" />
+                <Label Text="要辦理什麼？" FontFamily="OpenSansSemibold" FontSize="26" />
+                <Label Text="選擇申請類別，填寫後送出。" Style="{StaticResource MutedText}" />
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="{StaticResource Mint}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="14">
+                <Label Text="簽核路線由管理員預先設定；送出後系統自動派送，不需要自行選流程。" FontSize="12" TextColor="{StaticResource InkSoft}" />
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="15">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border WidthRequest="42" HeightRequest="42" BackgroundColor="{StaticResource Mint}" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Start">
+                        <Label Text="假" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Teal}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="請假申請" FontFamily="OpenSansSemibold" FontSize="16" />
+                        <Label Text="選擇假別、期間與代理人" Style="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" Text="填寫" Style="{StaticResource OutlineButton}" Padding="12,7" MinimumHeightRequest="40" Clicked="OnLeaveClicked" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="15">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border WidthRequest="42" HeightRequest="42" BackgroundColor="{StaticResource GoldSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Start">
+                        <Label Text="時" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource InkSoft}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="加班申請" FontFamily="OpenSansSemibold" FontSize="16" />
+                        <Label Text="預計時段與工作內容" Style="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" Text="填寫" Style="{StaticResource OutlineButton}" Padding="12,7" MinimumHeightRequest="40" Clicked="OnOvertimeClicked" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="15">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border WidthRequest="42" HeightRequest="42" BackgroundColor="{StaticResource Mint}" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Start">
+                        <Label Text="差" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Teal}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="出差申請" FontFamily="OpenSansSemibold" FontSize="16" />
+                        <Label Text="出差日期、地點與目的" Style="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" Text="填寫" Style="{StaticResource OutlineButton}" Padding="12,7" MinimumHeightRequest="40" Clicked="OnTravelClicked" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="15">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border WidthRequest="42" HeightRequest="42" BackgroundColor="{StaticResource CoralSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Start">
+                        <Label Text="補" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Coral}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="補登打卡" FontFamily="OpenSansSemibold" FontSize="16" />
+                        <Label Text="更正漏打的上班或下班紀錄" Style="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" Text="填寫" Style="{StaticResource OutlineButton}" Padding="12,7" MinimumHeightRequest="40" Clicked="OnCorrectionClicked" />
+                </Grid>
+            </Border>
+
+            <Label Text="目前為介面預覽；表單送出與草稿儲存尚未連線到正式系統。" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

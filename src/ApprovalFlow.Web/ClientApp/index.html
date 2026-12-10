@@ -1,0 +1,91 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f4ef" />
+    <meta name="description" content="大量先進智能簽核與出勤工作台" />
+    <title>大量先進智能｜簽核與出勤工作台</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">跳到主要內容</a>
+    <section id="boot-screen" class="boot-screen" aria-live="polite">
+      <div class="boot-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p>正在載入簽核與出勤工作台…</p>
+    </section>
+
+    <section id="welcome-screen" class="welcome-screen" hidden>
+      <div class="welcome-content">
+        <header class="welcome-brand">
+          <span class="brand-symbol" aria-hidden="true">大</span>
+          <span><strong>大量先進智能</strong><small>簽核與出勤工作台</small></span>
+        </header>
+        <div class="welcome-copy">
+          <p class="eyebrow">工作日調度台</p>
+          <h1>工作、出勤、簽核，<br />在同一處接續完成。</h1>
+          <p>查看今天的出勤紀錄、處理待簽案件，或開始一筆申請。每項工作都沿著清楚的狀態往下走。</p>
+          <div class="welcome-capabilities"><span>出勤紀錄</span><span>差勤申請</span><span>主管簽核</span><span>人資作業</span></div>
+        </div>
+        <div class="welcome-footer">大量先進智能股份有限公司</div>
+      </div>
+      <div class="welcome-login-area"><div id="welcome-action" class="welcome-action"></div></div>
+    </section>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <header class="app-header">
+        <a class="app-brand" href="#workspace" aria-label="大量先進智能工作台">
+          <span class="brand-symbol" aria-hidden="true">大</span><span>大量先進智能</span>
+        </a>
+        <nav class="main-nav" aria-label="主要工作">
+          <button class="nav-item is-active" data-view="dashboard">工作台</button>
+          <button class="nav-item" data-view="requests">我的申請</button>
+          <button class="nav-item" data-view="inbox"><span>待我簽核</span><b id="nav-inbox-count">0</b></button>
+          <button class="nav-item" data-view="attendance">出勤紀錄</button>
+          <button class="nav-item" data-view="attendance-admin" hidden>人資作業</button>
+          <details class="header-menu" id="management-menu">
+            <summary>管理</summary>
+            <div class="header-menu-popover">
+              <button data-view="completed">已辦紀錄</button>
+              <button data-view="workflows">簽核流程</button>
+              <button data-view="forms">表單設計</button>
+              <button data-view="personnel" hidden>人員與組織</button>
+              <button data-view="operations" hidden>系統維運</button>
+            </div>
+          </details>
+        </nav>
+        <div class="header-actions">
+          <time id="taipei-clock" aria-label="台北時間"></time>
+          <button id="refresh-button" class="header-icon-button" type="button" title="重新整理" aria-label="重新整理">↻</button>
+          <details class="header-menu profile-menu">
+            <summary><span class="user-avatar" id="user-avatar">—</span><span id="user-name">尚未登入</span><span class="profile-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="header-menu-popover profile-popover">
+              <small id="user-department">—</small>
+              <button id="sign-out-button" type="button">登出</button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main id="workspace" class="workspace" tabindex="-1">
+        <header class="page-heading">
+          <div><p id="page-kicker" class="eyebrow" hidden></p><h1 id="page-title">工作台</h1></div>
+          <div id="page-actions" class="page-actions">
+            <details class="header-menu compose-menu">
+              <summary class="button button-primary">新增申請 <span aria-hidden="true">＋</span></summary>
+              <div class="header-menu-popover">
+                <button data-compose="leave">請假申請</button>
+                <button data-compose="purchase">請購申請</button>
+                <button data-compose="dynamic">自訂表單</button>
+              </div>
+            </details>
+          </div>
+        </header>
+        <div id="view-root" class="view-root" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

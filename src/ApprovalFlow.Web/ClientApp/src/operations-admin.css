@@ -1,0 +1,384 @@
+.ops-admin {
+  min-width: 0;
+  padding: 24px 28px;
+  color: var(--ink);
+}
+
+.ops-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ops-heading {
+  margin: 22px 0;
+}
+
+.ops-heading h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.ops-heading p {
+  max-width: 74ch;
+  margin: 6px 0;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.ops-notice {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--amber);
+  background: var(--amber-soft);
+  color: #92400e !important;
+}
+
+.ops-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper-subtle);
+}
+
+.ops-filters .field {
+  min-width: 0;
+}
+
+.ops-filters .field label {
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+}
+
+.ops-filters input,
+.ops-filters select {
+  min-width: 0;
+}
+
+.ops-filter-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ops-hint {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.ops-message {
+  min-height: 22px;
+  margin: 18px 0 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ops-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper-bright);
+}
+
+.ops-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ops-table th {
+  text-align: left;
+  background: var(--paper-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ops-table th,
+.ops-table td {
+  padding: 13px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.ops-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ops-table tbody tr:hover {
+  background: var(--paper-subtle);
+}
+
+.ops-table td {
+  max-width: 340px;
+  overflow-wrap: anywhere;
+}
+
+.ops-table small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.ops-table td:last-child {
+  white-space: nowrap;
+}
+
+.ops-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid #fde68a;
+  background: var(--amber-soft);
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ops-state[data-tone="error"] {
+  border-color: #fecaca;
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.ops-state[data-tone="success"] {
+  border-color: #a7f3d0;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.ops-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-pagination > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ops-detail {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--brand-blue);
+  border-radius: var(--radius-md);
+  background: var(--paper-subtle);
+}
+
+.ops-detail > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ops-detail h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.ops-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: 20px 0;
+}
+
+.ops-facts > div {
+  min-width: 0;
+}
+
+.ops-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ops-facts dd {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.ops-payload {
+  max-height: 440px;
+  overflow: auto;
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper-bright);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12.5px/1.65 var(--mono);
+}
+
+.ops-detail-actions {
+  padding-top: 8px;
+}
+
+.ops-detail-actions > p {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.ops-detail-actions .button {
+  margin: 0 8px 8px 0;
+}
+
+.ops-action-message {
+  color: var(--red);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ops-admin button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.timing-section {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.timing-section h3 {
+  margin: 0 0 14px;
+  color: var(--navy);
+}
+
+.timing-section p {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.timing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 680px;
+}
+
+.timing-weekdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper-subtle);
+}
+
+.timing-weekdays legend {
+  font-weight: 700;
+  color: var(--navy);
+  padding: 0 6px;
+}
+
+.timing-weekdays input,
+.timing-check input {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  accent-color: var(--brand-blue);
+}
+
+.timing-check {
+  display: inline-flex;
+  align-items: center;
+  margin: 16px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timing-date-row {
+  display: grid;
+  grid-template-columns: 160px 120px minmax(160px, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+  padding: 14px 0;
+}
+
+.timing-date-row label {
+  min-width: 0;
+}
+
+.timing-date-row input,
+.timing-date-row select {
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+}
+
+.timing-message {
+  min-height: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.timing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+#timing-reminder-hours {
+  max-width: 240px;
+}
+
+@media (max-width: 760px) {
+  .timing-grid,
+  .timing-date-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ops-admin {
+    padding: 16px;
+  }
+
+  .ops-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ops-tabs .button {
+    flex: 1 1 100px;
+  }
+
+  .ops-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ops-pagination,
+  .ops-pagination > div {
+    gap: 10px;
+  }
+}

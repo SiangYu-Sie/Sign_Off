@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Attendance.Mobile.ApprovalsPage"
+             Title="待辦"
+             BackgroundColor="{StaticResource Canvas}">
+    <ScrollView>
+        <VerticalStackLayout Padding="22,20,22,30" Spacing="18">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="MY QUEUE / 簽核" Style="{StaticResource Eyebrow}" TextColor="{StaticResource Teal}" />
+                    <Label Text="待我處理" FontFamily="OpenSansSemibold" FontSize="26" />
+                    <Label Text="依收到時間排列，先看需要你決定的案件。" Style="{StaticResource MutedText}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource CoralSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="11,7" VerticalOptions="Start">
+                    <Label Text="2 件待辦" FontFamily="OpenSansSemibold" FontSize="11" TextColor="{StaticResource Coral}" />
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Padding="17">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="請假申請" Style="{StaticResource Eyebrow}" TextColor="{StaticResource Teal}" />
+                            <Label Text="陳冠宇 · 11/10–11/11" FontFamily="OpenSansSemibold" FontSize="16" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" BackgroundColor="{StaticResource GoldSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 9" Padding="9,6" VerticalOptions="Start">
+                            <Label Text="待簽核" FontSize="10" TextColor="{StaticResource InkSoft}" />
+                        </Border>
+                    </Grid>
+                    <Label Text="家庭照護 · 共 2 日" Style="{StaticResource MutedText}" />
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource Line}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="退回補件" Style="{StaticResource OutlineButton}" Clicked="OnReturnClicked" />
+                        <Button Grid.Column="1" Text="核准" Clicked="OnApproveClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Padding="17">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="加班申請" Style="{StaticResource Eyebrow}" TextColor="{StaticResource Teal}" />
+                            <Label Text="王思涵 · 11/06 18:00–20:00" FontFamily="OpenSansSemibold" FontSize="16" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" BackgroundColor="{StaticResource GoldSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 9" Padding="9,6" VerticalOptions="Start">
+                            <Label Text="待簽核" FontSize="10" TextColor="{StaticResource InkSoft}" />
+                        </Border>
+                    </Grid>
+                    <Label Text="月結資料整理" Style="{StaticResource MutedText}" />
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource Line}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="退回補件" Style="{StaticResource OutlineButton}" Clicked="OnReturnClicked" />
+                        <Button Grid.Column="1" Text="核准" Clicked="OnApproveClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource GoldSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="14">
+                <Label Text="預覽案件為示範資料；核准或退回不會建立正式簽核紀錄。" FontSize="12" TextColor="{StaticResource InkSoft}" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

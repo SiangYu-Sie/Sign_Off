@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以 ASP.NET Core 與 C# 實作的企業表單簽核系統規劃報告">
+  <title>表單簽核系統｜規劃報告</title>
+  <style>
+    :root {
+      --ink: #14233b;
+      --muted: #607089;
+      --paper: #f5f8fc;
+      --surface: #ffffff;
+      --line: #dbe4f0;
+      --navy: #173f72;
+      --blue: #2563a8;
+      --cyan: #15a6a6;
+      --amber: #d88412;
+      --red: #c64b50;
+      --green: #23856d;
+      --shadow: 0 14px 38px rgba(22, 54, 92, .08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+
+    .progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 30px 22px;
+      color: #eaf2ff;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(21, 166, 166, .2), transparent 27%),
+        linear-gradient(162deg, #102b50 0%, #173f72 68%, #102f57 100%);
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 12px;
+      background: rgba(255,255,255,.08);
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #73e2dd;
+    }
+    .brand strong { display: block; font-size: 15px; letter-spacing: .05em; }
+    .brand span { font-size: 11px; color: #aec1dc; }
+    .nav-title {
+      margin: 22px 10px 8px;
+      color: #89a4c7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      color: #c8d7eb;
+      text-decoration: none;
+      font-size: 13px;
+      transition: .2s ease;
+    }
+    .nav a:hover, .nav a.active {
+      color: #fff;
+      background: rgba(255,255,255,.1);
+      transform: translateX(2px);
+    }
+    .nav a::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6a86aa;
+    }
+    .nav a.active::before { background: #69ddd7; box-shadow: 0 0 0 4px rgba(105,221,215,.14); }
+    .sidebar-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .sidebar-actions button {
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #eaf2ff;
+      background: rgba(255,255,255,.06);
+    }
+    .sidebar-actions button:hover { background: rgba(255,255,255,.12); }
+
+    main { min-width: 0; }
+    .hero {
+      position: relative;
+      min-height: 560px;
+      padding: 86px clamp(28px, 6vw, 92px) 70px;
+      overflow: hidden;
+      color: white;
+      background: linear-gradient(135deg, #173f72 0%, #1d568c 58%, #127b85 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -150px;
+      top: -210px;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 62px rgba(255,255,255,.04), 0 0 0 124px rgba(255,255,255,.03);
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      font: 700 12px/1.2 Consolas, monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #93eee8;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 780px;
+      margin: 20px 0 18px;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .hero-lead {
+      max-width: 760px;
+      margin: 0;
+      color: #d7e9f7;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .tag {
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      color: #eaf5ff;
+      background: rgba(255,255,255,.08);
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+    .signal {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 900px;
+      margin-top: 54px;
+      padding: 20px 22px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px;
+      background: rgba(10, 36, 67, .28);
+      backdrop-filter: blur(10px);
+    }
+    .signal div { padding: 4px 18px; border-right: 1px solid rgba(255,255,255,.14); }
+    .signal div:first-child { padding-left: 0; }
+    .signal div:last-child { border-right: 0; }
+    .signal strong { display: block; font: 700 24px/1.2 Consolas, monospace; }
+    .signal span { display: block; margin-top: 4px; color: #bdd2e7; font-size: 12px; }
+
+    .content {
+      width: min(1140px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 70px 0 110px;
+    }
+    section { scroll-margin-top: 26px; margin-bottom: 72px; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+    .section-no {
+      padding-top: 7px;
+      color: var(--cyan);
+      font: 700 15px/1 Consolas, monospace;
+      letter-spacing: .08em;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(27px, 3.4vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -.03em;
+    }
+    .section-intro { max-width: 800px; margin: 8px 0 0; color: var(--muted); }
+    h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.35; }
+    h4 { margin: 0 0 8px; font-size: 15px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 10px 0; padding-left: 21px; }
+    li + li { margin-top: 6px; }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 26px; }
+    .grid-2, .grid-3, .grid-4 { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .callout {
+      padding: 21px 24px;
+      border-left: 4px solid var(--cyan);
+      border-radius: 0 12px 12px 0;
+      background: #eaf8f8;
+    }
+    .callout strong { color: #116e72; }
+    .badge {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #24567e;
+      background: #e6f0fa;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.green { color: #176554; background: #e2f5ee; }
+    .badge.amber { color: #8c5511; background: #fff1d8; }
+    .badge.red { color: #92383d; background: #fde8e8; }
+    .metric { padding: 22px; }
+    .metric b { display: block; color: var(--navy); font: 700 30px/1.2 Consolas, monospace; }
+    .metric span { color: var(--muted); font-size: 13px; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(110px, 1fr));
+      gap: 28px;
+      padding: 28px;
+      overflow-x: auto;
+    }
+    .flow-step {
+      position: relative;
+      min-width: 110px;
+      text-align: center;
+    }
+    .flow-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -23px;
+      top: 15px;
+      color: #8ba0ba;
+      font: 20px/1 Consolas, monospace;
+    }
+    .flow-dot {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 11px;
+      border: 2px solid #a9c0d8;
+      border-radius: 50%;
+      color: var(--blue);
+      background: #edf5fc;
+      font: 700 13px/1 Consolas, monospace;
+    }
+    .flow-step:nth-child(4) .flow-dot { border-color: #56beb8; background: #e2f7f5; color: #127773; }
+    .flow-step:last-child .flow-dot { border-color: #5eae96; background: #e4f5ee; color: #176955; }
+    .flow-step b { display: block; font-size: 13px; }
+    .flow-step small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    .state-board {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr 60px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 26px;
+    }
+    .state {
+      min-height: 108px;
+      display: grid;
+      place-content: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+      background: #fafcff;
+    }
+    .state b { font-size: 15px; }
+    .state span { color: var(--muted); font-size: 12px; }
+    .arrow { text-align: center; color: #8ba0ba; font: 22px Consolas, monospace; }
+
+    .module-card { position: relative; padding: 24px; overflow: hidden; }
+    .module-card::after {
+      content: attr(data-code);
+      position: absolute;
+      right: 14px;
+      top: 8px;
+      color: #edf2f8;
+      font: 700 42px Consolas, monospace;
+    }
+    .module-card > * { position: relative; z-index: 1; }
+    .module-card p { color: var(--muted); font-size: 13px; }
+
+    .screen-spec {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 0;
+      overflow: hidden;
+    }
+    .screen-rail {
+      padding: 25px 22px;
+      color: #e9f3ff;
+      background: linear-gradient(155deg, #173f72, #1b637a);
+    }
+    .screen-rail .screen-code {
+      display: block;
+      margin-bottom: 28px;
+      color: #8ce2dc;
+      font: 700 12px Consolas, monospace;
+      letter-spacing: .1em;
+    }
+    .screen-rail h3 { font-size: 21px; }
+    .screen-rail p { color: #c6daeb; font-size: 12px; }
+    .screen-body { padding: 25px 26px; }
+    .screen-body h4 {
+      margin-top: 18px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+    }
+    .field-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 2px;
+    }
+    .field-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border: 1px solid #cfdceb;
+      border-radius: 8px;
+      color: #36536f;
+      background: #f7faff;
+      font-size: 12px;
+    }
+    .field-pill.required::before {
+      content: "＊";
+      color: var(--red);
+      font-weight: 800;
+    }
+    .action-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd9e8;
+    }
+    .action-chip {
+      padding: 6px 10px;
+      border-radius: 7px;
+      color: white;
+      background: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .action-chip.secondary { color: #486078; background: #e9eff6; }
+    .action-chip.danger { background: var(--red); }
+    .rule-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .rule-item {
+      padding: 11px 13px;
+      border-left: 3px solid #78c5c0;
+      border-radius: 0 8px 8px 0;
+      color: #52667e;
+      background: #f0f8f8;
+      font-size: 12px;
+    }
+
+    .arch {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 26px;
+    }
+    .arch-layer {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      min-height: 78px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfdff;
+    }
+    .arch-layer b { color: var(--navy); }
+    .arch-layer span { color: var(--muted); font-size: 13px; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tech-list code {
+      padding: 5px 8px;
+      border-radius: 6px;
+      color: #22527f;
+      background: #e9f2fa;
+      font: 12px Consolas, monospace;
+    }
+
+    .table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; }
+    .grid-2 > *, .grid-3 > *, .grid-4 > *, .timeline > * { min-width: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: white;
+    }
+    th, td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    th {
+      color: #36536f;
+      background: #eef4fa;
+      font-size: 12px;
+      letter-spacing: .03em;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td code { color: #175f78; font-family: Consolas, monospace; }
+
+    .code-block {
+      position: relative;
+      margin: 0;
+      padding: 24px;
+      overflow-x: auto;
+      border-radius: 14px;
+      color: #dbe8f7;
+      background: #102a46;
+      font: 12px/1.75 Consolas, "Courier New", monospace;
+      tab-size: 2;
+      white-space: pre;
+    }
+    .code-label {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      color: #78cfc9;
+      font: 700 10px Consolas, monospace;
+      letter-spacing: .08em;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 20px;
+      height: 2px;
+      background: #c7d7e8;
+    }
+    .phase { position: relative; padding-top: 50px; }
+    .phase::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 22px;
+      width: 18px;
+      height: 18px;
+      border: 5px solid var(--paper);
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 2px #8ecdc8;
+    }
+    .phase .card { height: 100%; padding: 20px; box-shadow: none; }
+    .phase time { color: var(--blue); font: 700 12px Consolas, monospace; }
+
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { position: relative; padding-left: 27px; }
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 800;
+    }
+    .decision {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .decision:last-child { border-bottom: 0; }
+    .decision-no {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: #14726e;
+      background: #e2f6f4;
+      font: 700 12px Consolas, monospace;
+    }
+    footer {
+      padding: 30px 56px;
+      color: #6b7d93;
+      background: #eaf0f7;
+      font-size: 12px;
+      text-align: center;
+    }
+    .menu-toggle { display: none; }
+
+    @media (max-width: 1050px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .timeline::before { display: none; }
+      .phase { padding-top: 0; }
+      .phase::before { display: none; }
+      .signal { grid-template-columns: repeat(2, 1fr); }
+      .signal div:nth-child(2) { border-right: 0; }
+      .signal div:nth-child(n+3) { margin-top: 12px; }
+    }
+    @media (max-width: 820px) {
+      .shell { display: block; }
+      .sidebar {
+        position: fixed;
+        z-index: 40;
+        width: 286px;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+      }
+      .sidebar.open { transform: translateX(0); box-shadow: 20px 0 60px rgba(0,0,0,.3); }
+      .menu-toggle {
+        position: fixed;
+        z-index: 45;
+        right: 16px;
+        top: 16px;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 0;
+        border-radius: 12px;
+        color: white;
+        background: rgba(16, 43, 80, .9);
+        cursor: pointer;
+      }
+      .hero { min-height: auto; padding-top: 92px; }
+      .content { width: min(100% - 32px, 1140px); }
+      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .state-board { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); }
+      .arch-layer { grid-template-columns: 1fr; gap: 6px; }
+      .screen-spec { grid-template-columns: 1fr; }
+      .screen-rail { padding: 20px; }
+      .screen-rail .screen-code { margin-bottom: 10px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding-left: 20px; padding-right: 20px; }
+      .hero::after { display: none; }
+      .signal { grid-template-columns: 1fr; }
+      .signal div { padding: 12px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.13); }
+      .signal div:last-child { border-bottom: 0; }
+      .grid-4, .timeline { grid-template-columns: minmax(0, 1fr); }
+      .rule-list { grid-template-columns: 1fr; }
+      .section-heading { grid-template-columns: 42px 1fr; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      @page { margin: 14mm; size: A4; }
+      body { background: white; color: #17253a; font-size: 10pt; }
+      .sidebar, .menu-toggle, .progress, .sidebar-actions { display: none !important; }
+      .shell { display: block; }
+      .hero { min-height: auto; padding: 25mm 18mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .content { width: 100%; padding: 16mm 0; }
+      section { break-inside: avoid; margin-bottom: 12mm; }
+      .card { box-shadow: none; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .code-block { white-space: pre-wrap; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="開啟目錄" aria-expanded="false">☰</button>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✓</div>
+        <div><strong>Approval Flow</strong><span>C# System Blueprint</span></div>
+      </div>
+      <div class="nav-title">報告目錄</div>
+      <nav class="nav" aria-label="報告章節">
+        <a href="#summary">規劃摘要</a>
+        <a href="#scope">範圍與角色</a>
+        <a href="#workflow">簽核流程</a>
+        <a href="#modules">功能模組</a>
+        <a href="#screens">畫面與欄位</a>
+        <a href="#architecture">C# 技術架構</a>
+        <a href="#data">資料模型</a>
+        <a href="#api">API 與程式骨架</a>
+        <a href="#security">權限與安全</a>
+        <a href="#roadmap">開發路線</a>
+        <a href="#acceptance">驗收標準</a>
+        <a href="#decisions">確認決策</a>
+      </nav>
+      <div class="sidebar-actions">
+        <button type="button" onclick="window.print()">列印／另存 PDF</button>
+        <button type="button" id="topButton">回到封面</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero" id="top">
+        <span class="eyebrow">Confirmed System Blueprint · v2.0</span>
+        <h1>表單簽核系統<br>規劃藍圖</h1>
+        <p class="hero-lead">為約 100 人公司規劃的請假與請購簽核平台。採 Microsoft 365 單一登入、Email 通知，部署於公司 Windows Server；後端以 ASP.NET Core 與 C# 實作。</p>
+        <div class="hero-meta">
+          <span class="tag">ASP.NET Core 10</span>
+          <span class="tag">C#</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">Web / Responsive</span>
+          <span class="tag">2026-07-25</span>
+        </div>
+        <div class="signal" aria-label="規劃重點">
+          <div><strong>100</strong><span>預估公司使用人數</span></div>
+          <div><strong>2</strong><span>首批上線表單</span></div>
+          <div><strong>3／4</strong><span>一般／高額簽核關卡</span></div>
+          <div><strong>12–16</strong><span>預估開發週數</span></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="summary">
+          <div class="section-heading">
+            <div class="section-no">01</div>
+            <div><h2>規劃摘要</h2><p class="section-intro">先解決「送給誰、現在到哪、為什麼退回、誰做過什麼」四個最常見的管理痛點。</p></div>
+          </div>
+          <div class="callout">
+            <strong>已確認方案：</strong>第一版上線請假與請購兩種表單；管理員可建立、版本化並發布簽核流程，再設定哪些流程可供各表單選擇。流程條件使用表單公開欄位，不在簽核引擎寫死金額、假別或其他業務規則。
+          </div>
+          <div class="callout" style="margin-top:12px;border-left-color:var(--green);background:#e9f7f1">
+            <strong>已落地的核心流程：</strong>.NET 10、Entra ID、請假／請購、多輪簽核、待辦／已辦、時間軸與 Microsoft Graph Email Outbox 均已完成；可設定流程與混合式表單設計器也已完成，管理員可建立欄位、發布表單版本、綁定流程，使用者可填寫動態表單並送簽。表單與流程皆保存案件快照，73 項單元測試及桌面／手機瀏覽器 smoke test 全部通過。
+          </div>
+          <div class="card table-wrap" style="margin-top:18px">
+            <table>
+              <thead><tr><th>規劃項目</th><th>已確認內容</th><th>系統影響</th></tr></thead>
+              <tbody>
+                <tr><td>使用範圍</td><td>全公司，約 100 人</td><td>單一公司、單一組織樹，不需多租戶架構</td></tr>
+                <tr><td>首批表單</td><td>請假、請購</td><td>先做兩種正式表單，底層保留共用流程能力</td></tr>
+                <tr><td>登入方式</td><td>Microsoft 365</td><td>使用 Microsoft Entra ID／OpenID Connect 單一登入</td></tr>
+                <tr><td>通知方式</td><td>Email</td><td>簽核交易完成後由背景工作寄送，失敗可重試</td></tr>
+                <tr><td>部署環境</td><td>公司 Windows Server</td><td>IIS 反向代理、ASP.NET Core Hosting Bundle、SQL Server</td></tr>
+                <tr><td>外部整合</td><td>MVP 暫不串 ERP／HR</td><td>組織資料先由管理介面維護或由 Microsoft 365 匯入</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-4" style="margin-top:18px">
+            <div class="card metric"><b>可追蹤</b><span>每一筆簽核動作皆有時間、人員與意見</span></div>
+            <div class="card metric"><b>可設定</b><span>依已發布流程與表單公開欄位決定簽核路徑</span></div>
+            <div class="card metric"><b>可代理</b><span>請假期間指定代理人並保留代理紀錄</span></div>
+            <div class="card metric"><b>可稽核</b><span>版本、附件與操作日誌不可無痕竄改</span></div>
+          </div>
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card card-pad">
+              <span class="badge green">MVP 目標</span>
+              <h3 style="margin-top:12px">第一版必須做到</h3>
+              <ul class="checklist">
+                <li>請假與請購表單、草稿及附件</li>
+                <li>草稿、送出、簽核、退回、撤回、結案</li>
+                <li>依已發布流程、簽核人規則與通用表單欄位條件決定路徑</li>
+                <li>待辦、已辦、申請紀錄與查詢</li>
+                <li>Microsoft 365 單一登入與 Email 通知</li>
+                <li>完整稽核紀錄與權限控管</li>
+              </ul>
+            </div>
+            <div class="card card-pad">
+              <span class="badge amber">暫緩項目</span>
+              <h3 style="margin-top:12px">第二階段再做</h3>
+              <ul>
+                <li>拖拉式流程設計器與複雜平行閘道</li>
+                <li>行動 App、電子憑證簽章</li>
+                <li>OCR、自動辨識附件與 AI 審查</li>
+                <li>跨公司／多租戶營運模式</li>
+                <li>進階 BI 與流程瓶頸預測</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="scope">
+          <div class="section-heading">
+            <div class="section-no">02</div>
+            <div><h2>範圍與角色</h2><p class="section-intro">權限以角色為骨架，再加上部門、資料歸屬與目前流程節點做動態判斷。</p></div>
+          </div>
+          <div class="grid-4">
+            <div class="card module-card" data-code="A"><h3>申請人</h3><p>建立草稿、送出、補件、在允許時撤回，並追蹤自己提出的申請。</p></div>
+            <div class="card module-card" data-code="B"><h3>簽核人</h3><p>檢視待辦，執行同意、退回、駁回、轉簽或加簽，留下簽核意見。</p></div>
+            <div class="card module-card" data-code="C"><h3>流程管理員</h3><p>維護表單範本、流程版本、條件、代理規則與組織對應。</p></div>
+            <div class="card module-card" data-code="D"><h3>系統管理員</h3><p>管理帳號、角色、權限、系統參數、整合設定與稽核查詢。</p></div>
+          </div>
+          <div class="card table-wrap" style="margin-top:18px">
+            <table>
+              <thead><tr><th>功能</th><th>申請人</th><th>簽核人</th><th>流程管理員</th><th>系統管理員</th></tr></thead>
+              <tbody>
+                <tr><td>建立／送出申請</td><td>自己的資料</td><td>可兼任</td><td>可測試</td><td>依授權</td></tr>
+                <tr><td>同意／退回／駁回</td><td>不可</td><td>目前指派案件</td><td>除錯模式</td><td>不可代簽</td></tr>
+                <tr><td>維護表單與流程</td><td>不可</td><td>不可</td><td>可</td><td>可授權</td></tr>
+                <tr><td>查看稽核紀錄</td><td>自己的案件</td><td>參與案件</td><td>管理範圍</td><td>全域</td></tr>
+                <tr><td>帳號與權限</td><td>不可</td><td>不可</td><td>不可</td><td>可</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="workflow">
+          <div class="section-heading">
+            <div class="section-no">03</div>
+            <div><h2>請假與請購流程</h2><p class="section-intro">以下為已確認的正式流程基線；同一人重複出現在相鄰關卡時自動略過，避免重複簽核。</p></div>
+          </div>
+          <div class="grid-2" style="margin-bottom:18px">
+            <div class="card card-pad">
+              <span class="badge green">LEAVE · 請假</span>
+              <h3 style="margin-top:12px">申請人 → 直屬主管 → 部門主管 → 完成</h3>
+              <ul>
+                <li>假別：特休、事假、病假、公假、婚假、喪假。</li>
+                <li>欄位：起訖時間、請假時數、事由、代理人、附件。</li>
+                <li>病假超過兩天，以及婚假、喪假必須上傳附件。</li>
+                <li>核准後寄送結果給申請人與人資；人資不是簽核關卡。</li>
+              </ul>
+            </div>
+            <div class="card card-pad">
+              <span class="badge amber">PURCHASE · 請購</span>
+              <h3 style="margin-top:12px">由可設定流程決定實際簽核路線</h3>
+              <ul>
+                <li>表單選擇管理員已發布且允許使用的流程；未選擇時使用該表單的預設流程。</li>
+                <li>預設請購流程示例：直屬主管 → 部門主管；當 <code>purchase.totalAmount &gt; 50000</code> 時加入最高組織主管。這是可修改的流程條件，不是引擎硬規則。</li>
+                <li>未來表單可註冊自己的欄位，例如請假時數、設備類別或風險等級，無須修改通用條件運算器。</li>
+                <li>欄位：品名、規格、數量、單價、用途、需求日期、供應商、附件。</li>
+                <li>核准後建立採購待處理工作，並寄送通知給採購人員。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card flow" aria-label="簽核流程圖">
+            <div class="flow-step"><div class="flow-dot">01</div><b>建立草稿</b><small>填寫欄位<br>上傳附件</small></div>
+            <div class="flow-step"><div class="flow-dot">02</div><b>送出申請</b><small>驗證資料<br>建立流程實例</small></div>
+            <div class="flow-step"><div class="flow-dot">03</div><b>解析流程</b><small>發布版本<br>欄位條件</small></div>
+            <div class="flow-step"><div class="flow-dot">04</div><b>逐級簽核</b><small>通知待辦<br>記錄意見</small></div>
+            <div class="flow-step"><div class="flow-dot">05</div><b>例外處理</b><small>退回／駁回<br>加簽／轉簽</small></div>
+            <div class="flow-step"><div class="flow-dot">06</div><b>完成</b><small>執行後續<br>通知關係人</small></div>
+            <div class="flow-step"><div class="flow-dot">07</div><b>歸檔查詢</b><small>報表統計<br>稽核追蹤</small></div>
+          </div>
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card card-pad">
+              <h3>主要狀態</h3>
+              <p><span class="badge">Draft</span> 草稿　<span class="badge amber">InReview</span> 簽核中　<span class="badge green">Approved</span> 已核准</p>
+              <p><span class="badge red">Rejected</span> 已駁回　<span class="badge amber">Returned</span> 已退回　<span class="badge">Cancelled</span> 已撤銷</p>
+            </div>
+            <div class="card card-pad">
+              <h3>必須先定義的差異</h3>
+              <ul>
+                <li><strong>退回：</strong>回到申請人；修改後從退回者所在關卡重新簽核，並保留舊版本。</li>
+                <li><strong>駁回：</strong>流程終止，若要重送需建立新申請。</li>
+                <li><strong>撤回：</strong>申請人在尚未被處理前主動收回。</li>
+                <li><strong>轉簽：</strong>責任移轉；<strong>加簽：</strong>新增共同審查者。</li>
+                <li><strong>主管例外：</strong>主管與部門主管為同一人時略過重複關卡；申請人是部門主管時送上一級主管，無上一級則送總經理。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card state-board" style="margin-top:18px">
+            <div class="state"><b>草稿 Draft</b><span>只有申請人可修改</span></div><div class="arrow">→</div>
+            <div class="state"><b>簽核中 InReview</b><span>內容鎖定，以版本方式補件</span></div><div class="arrow">→</div>
+            <div class="state"><b>完成 Approved</b><span>唯讀歸檔並觸發後續作業</span></div>
+          </div>
+        </section>
+
+        <section id="modules">
+          <div class="section-heading">
+            <div class="section-no">04</div>
+            <div><h2>功能模組</h2><p class="section-intro">功能切分以使用者工作情境為主，避免第一版就做成難以維護的超大型流程引擎。</p></div>
+          </div>
+          <div class="grid-3">
+            <div class="card module-card" data-code="01"><h3>我的工作台</h3><p>待辦、即將逾期、退回補件、我發起的申請與常用表單。</p></div>
+            <div class="card module-card" data-code="02"><h3>表單申請</h3><p>草稿、自動暫存、欄位驗證、明細表、附件、送出前預覽。</p></div>
+            <div class="card module-card" data-code="03"><h3>簽核中心</h3><p>單筆與批次簽核、意見、歷程、相關附件及代理身分提示。</p></div>
+            <div class="card module-card" data-code="04"><h3>表單範本</h3><p>欄位定義、必填規則、版本發布、停用與適用組織範圍。</p></div>
+            <div class="card module-card" data-code="05"><h3>流程設定</h3><p>節點順序、簽核人規則、條件分流、加簽與逾時處理。</p></div>
+            <div class="card module-card" data-code="06"><h3>組織權限</h3><p>部門、職稱、職級、角色、代理人與資料可見範圍。</p></div>
+            <div class="card module-card" data-code="07"><h3>通知中心</h3><p>站內通知、Email、催辦、逾期提醒與結果通知。</p></div>
+            <div class="card module-card" data-code="08"><h3>查詢報表</h3><p>依狀態、表單、部門、日期、申請人與簽核人篩選匯出。</p></div>
+            <div class="card module-card" data-code="09"><h3>稽核日誌</h3><p>登入、設定異動、檢視敏感資料、簽核動作與下載紀錄。</p></div>
+            <div class="card module-card" data-code="10"><h3>系統整合</h3><p>AD／SSO、HR 組織、ERP、Webhook 與排程同步。</p></div>
+          </div>
+        </section>
+
+        <section id="screens">
+          <div class="section-heading">
+            <div class="section-no">05</div>
+            <div><h2>核心畫面與欄位規格</h2><p class="section-intro">第一版以四個核心頁面完成申請與簽核閉環。標示「＊」的欄位為送出時必填；草稿階段允許暫時不完整。</p></div>
+          </div>
+
+          <div class="card screen-spec">
+            <div class="screen-rail">
+              <span class="screen-code">SCREEN · LEAVE-01</span>
+              <h3>請假申請</h3>
+              <p>讓員工建立、暫存與送出請假申請，並在送出前看見預計簽核路徑。</p>
+            </div>
+            <div class="screen-body">
+              <h4>系統自動帶入</h4>
+              <div class="field-list">
+                <span class="field-pill">申請單號</span><span class="field-pill">申請人</span><span class="field-pill">部門</span>
+                <span class="field-pill">直屬主管</span><span class="field-pill">申請時間</span>
+              </div>
+              <h4>使用者填寫</h4>
+              <div class="field-list">
+                <span class="field-pill required">假別</span><span class="field-pill required">開始日期與時間</span>
+                <span class="field-pill required">結束日期與時間</span><span class="field-pill">請假時數（自動計算）</span>
+                <span class="field-pill required">請假事由</span><span class="field-pill required">工作代理人</span>
+                <span class="field-pill">附件</span>
+              </div>
+              <div class="rule-list">
+                <div class="rule-item">開始時間必須早於結束時間；請假時數依公司工作日曆計算。</div>
+                <div class="rule-item">代理人不得為申請人本人，且須為有效在職員工。</div>
+                <div class="rule-item">病假超過兩天、婚假及喪假必須有附件才能送出。</div>
+                <div class="rule-item">送出前顯示「直屬主管 → 部門主管」實際人名與略過結果。</div>
+              </div>
+              <div class="action-strip">
+                <span class="action-chip secondary">儲存草稿</span><span class="action-chip">送出申請</span>
+                <span class="action-chip secondary">取消</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card screen-spec" style="margin-top:18px">
+            <div class="screen-rail">
+              <span class="screen-code">SCREEN · PURCHASE-01</span>
+              <h3>請購申請</h3>
+              <p>支援多筆採購明細、自動計算總額，並顯示所選流程及已發布版本的關卡與條件。</p>
+            </div>
+            <div class="screen-body">
+              <h4>基本資料</h4>
+              <div class="field-list">
+                <span class="field-pill">申請單號</span><span class="field-pill">申請人／部門</span>
+                <span class="field-pill required">用途說明</span><span class="field-pill required">需求日期</span>
+                <span class="field-pill">建議供應商</span><span class="field-pill">報價單附件</span>
+              </div>
+              <h4>採購明細（至少一筆）</h4>
+              <div class="field-list">
+                <span class="field-pill required">品名</span><span class="field-pill required">規格</span>
+                <span class="field-pill required">數量</span><span class="field-pill required">單位</span>
+                <span class="field-pill required">預估單價</span><span class="field-pill">小計（自動計算）</span>
+                <span class="field-pill">總金額（自動加總）</span>
+              </div>
+              <div class="rule-list">
+                <div class="rule-item">數量必須大於 0，單價不得為負數；金額以新臺幣計算。</div>
+                <div class="rule-item">送出時將總額等欄位值交給所選流程的通用條件運算器；實際路線保存為案件快照。</div>
+                <div class="rule-item">刪除最後一筆明細時提示「請購單至少需要一筆明細」。</div>
+                <div class="rule-item">核准完成後建立採購待處理項目，原申請內容轉為唯讀。</div>
+              </div>
+              <div class="action-strip">
+                <span class="action-chip secondary">新增明細</span><span class="action-chip secondary">儲存草稿</span>
+                <span class="action-chip">送出申請</span><span class="action-chip secondary">取消</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card screen-spec" style="margin-top:18px">
+            <div class="screen-rail">
+              <span class="screen-code">SCREEN · INBOX-01</span>
+              <h3>我的待辦</h3>
+              <p>簽核人登入後的主要工作入口，以需要本人處理的工作為唯一資料範圍。</p>
+            </div>
+            <div class="screen-body">
+              <h4>查詢與列表</h4>
+              <div class="field-list">
+                <span class="field-pill">關鍵字／單號</span><span class="field-pill">表單類型</span>
+                <span class="field-pill">申請部門</span><span class="field-pill">申請日期區間</span>
+                <span class="field-pill">逾期狀態</span><span class="field-pill">排序</span>
+              </div>
+              <h4>列表欄位</h4>
+              <div class="field-list">
+                <span class="field-pill">單號</span><span class="field-pill">表單類型</span><span class="field-pill">摘要</span>
+                <span class="field-pill">申請人／部門</span><span class="field-pill">送達時間</span>
+                <span class="field-pill">等待天數</span><span class="field-pill">目前關卡</span>
+              </div>
+              <div class="rule-list">
+                <div class="rule-item">預設依送達時間由舊到新，逾期案件置頂並清楚標示。</div>
+                <div class="rule-item">空白狀態顯示「目前沒有待處理項目」，並提供前往已辦紀錄入口。</div>
+                <div class="rule-item">代理案件顯示「代理某人簽核」，不可隱藏原責任人。</div>
+                <div class="rule-item">第一版不提供批次核准，避免不同內容未逐筆確認。</div>
+              </div>
+              <div class="action-strip">
+                <span class="action-chip">查看並簽核</span><span class="action-chip secondary">清除篩選</span>
+                <span class="action-chip secondary">匯出查詢結果</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card screen-spec" style="margin-top:18px">
+            <div class="screen-rail">
+              <span class="screen-code">SCREEN · APPROVAL-01</span>
+              <h3>簽核詳情</h3>
+              <p>把申請內容、附件、實際路徑與簽核動作集中在同一頁，降低誤簽風險。</p>
+            </div>
+            <div class="screen-body">
+              <h4>唯讀資訊</h4>
+              <div class="field-list">
+                <span class="field-pill">單號與狀態</span><span class="field-pill">申請人／部門</span>
+                <span class="field-pill">表單完整內容</span><span class="field-pill">附件</span>
+                <span class="field-pill">目前與後續關卡</span><span class="field-pill">歷次簽核意見</span>
+                <span class="field-pill">版本差異</span>
+              </div>
+              <h4>簽核輸入</h4>
+              <div class="field-list">
+                <span class="field-pill">簽核意見</span><span class="field-pill required">退回原因</span>
+                <span class="field-pill required">駁回原因</span><span class="field-pill required">轉簽對象與原因</span>
+              </div>
+              <div class="rule-list">
+                <div class="rule-item">同意時意見選填；退回、駁回、轉簽時原因必填。</div>
+                <div class="rule-item">動作送出前顯示確認視窗，清楚說明下一位簽核人或流程終止結果。</div>
+                <div class="rule-item">工作已被處理時停用所有按鈕並重新載入最新歷程。</div>
+                <div class="rule-item">每次動作附帶 Idempotency Key 與 RowVersion，防止重複及同時簽核。</div>
+              </div>
+              <div class="action-strip">
+                <span class="action-chip">同意</span><span class="action-chip secondary">退回補件</span>
+                <span class="action-chip danger">駁回</span><span class="action-chip secondary">轉簽</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top:18px">
+            <strong>共同介面規則：</strong>所有日期顯示為台北時間；必填錯誤顯示在欄位旁並將焦點移至第一個錯誤；附件限制檔案類型、大小及數量；所有按鈕在送出期間停用並顯示處理中狀態。
+          </div>
+        </section>
+
+        <section id="architecture">
+          <div class="section-heading">
+            <div class="section-no">06</div>
+            <div><h2>C# 技術架構</h2><p class="section-intro">採模組化單體（Modular Monolith）起步，保留清楚邊界；流量與團隊規模真正需要時再拆微服務。</p></div>
+          </div>
+          <div class="card arch">
+            <div class="arch-layer"><b>Presentation</b><div><span>Web UI 與 HTTP API</span><div class="tech-list"><code>ASP.NET Core MVC / Razor</code><code>Minimal API / Controllers</code><code>OpenAPI</code></div></div></div>
+            <div class="arch-layer"><b>Application</b><div><span>使用案例、DTO、驗證、交易協調</span><div class="tech-list"><code>MediatR（選用）</code><code>FluentValidation</code><code>Application Services</code></div></div></div>
+            <div class="arch-layer"><b>Domain</b><div><span>表單、流程實例、工作項目、狀態規則與領域事件</span><div class="tech-list"><code>C# Domain Model</code><code>State Machine</code><code>Policy / Strategy</code></div></div></div>
+            <div class="arch-layer"><b>Infrastructure</b><div><span>資料庫、身分驗證、檔案、通知與外部系統</span><div class="tech-list"><code>EF Core</code><code>SQL Server</code><code>Hangfire / Quartz.NET</code><code>Serilog</code></div></div></div>
+          </div>
+          <div class="card card-pad" style="margin-top:18px">
+            <span class="badge">WINDOWS SERVER · 建議部署拓樸</span>
+            <div class="grid-3" style="margin-top:16px">
+              <div>
+                <h3>Web／應用程式</h3>
+                <p>IIS 承接 HTTPS，託管 ASP.NET Core 應用程式。安裝受支援的 .NET Hosting Bundle，使用獨立 Application Pool 服務帳號。</p>
+              </div>
+              <div>
+                <h3>SQL Server</h3>
+                <p>正式環境建議使用公司既有的受支援 SQL Server Standard。若先用 Express 驗證，需監控資料庫容量，且附件不可直接存入資料庫。</p>
+              </div>
+              <div>
+                <h3>附件與備份</h3>
+                <p>附件放在限制權限的 NTFS 資料夾，資料庫只保存識別碼與雜湊。每日備份資料庫與附件，另存至不同磁碟或備份設備。</p>
+              </div>
+            </div>
+          </div>
+          <div class="card table-wrap" style="margin-top:18px">
+            <table>
+              <thead><tr><th>元件</th><th>MVP 建議</th><th>正式環境注意事項</th></tr></thead>
+              <tbody>
+                <tr><td>Windows Server</td><td>一台應用程式主機即可支援約 100 人</td><td>與網域整合、固定內網網址、有效 TLS 憑證及定期更新</td></tr>
+                <tr><td>IIS</td><td>Windows Authentication 不直接作為登入來源</td><td>以 OpenID Connect 連接 Microsoft Entra ID，限制管理頁面來源</td></tr>
+                <tr><td>SQL Server</td><td>SQL Server Express 可用於 PoC／小量 MVP</td><td>正式上線優先使用公司授權版本；建立每日完整備份與交易記錄備份策略</td></tr>
+                <tr><td>Email</td><td>Microsoft Graph 或公司 SMTP Relay</td><td>建議 Graph 應用程式權限採最小授權，密鑰放入受保護設定</td></tr>
+                <tr><td>監控</td><td>Serilog 檔案日誌＋Windows Event Log</td><td>監控磁碟、資料庫、Email 失敗、逾期背景工作與 HTTP 5xx</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card card-pad">
+              <h3>建議 Solution 結構</h3>
+              <pre class="code-block"><span class="code-label">SOLUTION</span>ApprovalFlow.sln
+src/
+  ApprovalFlow.Web
+  ApprovalFlow.Application
+  ApprovalFlow.Domain
+  ApprovalFlow.Infrastructure
+  ApprovalFlow.Contracts
+tests/
+  ApprovalFlow.UnitTests
+  ApprovalFlow.IntegrationTests</pre>
+            </div>
+            <div class="card card-pad">
+              <h3>重要設計原則</h3>
+              <ul class="checklist">
+                <li>流程範本發布後不可直接覆寫，改用版本化</li>
+                <li>簽核命令需具備冪等性，避免重複點擊</li>
+                <li>資料異動與稽核紀錄同一交易提交</li>
+                <li>附件儲存與業務資料分離，只保留安全識別碼</li>
+                <li>通知使用背景工作，不阻塞簽核交易</li>
+                <li>以樂觀鎖防止兩人同時處理同一工作項</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="data">
+          <div class="section-heading">
+            <div class="section-no">07</div>
+            <div><h2>核心資料模型</h2><p class="section-intro">「定義」與「執行資料」分離：範本描述應該怎麼走，流程實例記錄實際走過什麼。</p></div>
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead><tr><th>資料表／Aggregate</th><th>用途</th><th>關鍵欄位</th></tr></thead>
+              <tbody>
+                <tr><td><code>FormDefinition</code></td><td>可重用的動態表單識別</td><td>Id, Code, Name, Description, IsActive</td></tr>
+                <tr><td><code>FormVersion</code></td><td>不可覆寫的表單版本</td><td>Id, FormDefinitionId, VersionNumber, Status, PublishedAt</td></tr>
+                <tr><td><code>FormField</code></td><td>欄位 Schema 與流程公開旗標</td><td>Id, FormVersionId, Sequence, Key, Label, FieldType, IsRequired, IsWorkflowReadable</td></tr>
+                <tr><td><code>FormWorkflowBinding</code></td><td>表單允許及預設的流程</td><td>FormDefinitionId, WorkflowDefinitionId, IsDefault, IsSelectable</td></tr>
+                <tr><td><code>DynamicFormData</code></td><td>動態申請的欄位值</td><td>FormRequestId, ValuesJson</td></tr>
+                <tr><td><code>WorkflowDefinition</code></td><td>可重用流程及表單綁定</td><td>Id, Code, Name, FormType, IsDefault, IsSelectable, IsActive</td></tr>
+                <tr><td><code>WorkflowVersion</code></td><td>不可覆寫的流程版本</td><td>Id, DefinitionId, VersionNumber, Status, CreatedAt, PublishedAt</td></tr>
+                <tr><td><code>WorkflowStep</code></td><td>簽核關卡與人員規則</td><td>Id, VersionId, Sequence, Name, AssigneeType, AssigneeUserId</td></tr>
+                <tr><td><code>WorkflowCondition</code></td><td>通用表單欄位條件</td><td>Id, StepId, FieldKey, Operator, ComparisonValue</td></tr>
+                <tr><td><code>FormRequest</code></td><td>使用者提出的表單申請</td><td>Id, RequestNo, ApplicantId, SelectedWorkflowDefinitionId, Status, RowVersion</td></tr>
+                <tr><td><code>WorkflowInstance</code></td><td>一次實際執行的流程快照</td><td>Id, RequestId, WorkflowDefinitionId, WorkflowVersionId, WorkflowName, DefinitionVersion, CurrentRound, Status</td></tr>
+                <tr><td><code>ApprovalTask</code></td><td>解析後指派給簽核人的工作項</td><td>Id, InstanceId, Round, Sequence, StepName, AssigneeId, Status, DueAt, RowVersion</td></tr>
+                <tr><td><code>ApprovalAction</code></td><td>不可變的簽核動作歷程</td><td>Id, TaskId, ActorId, PrincipalId, ActionType, Comment, IdempotencyKey, CreatedAt</td></tr>
+                <tr><td><code>EmailNotification</code></td><td>交易式待寄通知與重試狀態</td><td>Id, RequestId, RecipientEmail, TemplateKey, Status, AttemptCount, NextAttemptAt, RowVersion</td></tr>
+                <tr><td><code>Attachment</code></td><td>附件隔離、掃描與安全下載狀態</td><td>Id, RequestId, StorageKey, Hash, ScanStatus, ScanAttemptCount, NextScanAt, ScanDetail, RowVersion</td></tr>
+                <tr><td><code>Delegation</code></td><td>代理期間與適用範圍</td><td>PrincipalId, DelegateId, StartAt, EndAt, Scope</td></tr>
+                <tr><td><code>AuditLog</code></td><td>安全與管理操作紀錄</td><td>ActorId, EventType, EntityType, EntityId, Payload, IpAddress</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 style="margin-top:24px">MVP 實體欄位字典</h3>
+          <div class="grid-2">
+            <div class="card table-wrap">
+              <table>
+                <thead><tr><th colspan="4"><code>Users</code>／<code>OrganizationUnits</code></th></tr><tr><th>欄位</th><th>SQL 型別</th><th>必填</th><th>規則</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Users.Id</code></td><td>uniqueidentifier</td><td>是</td><td>主鍵，不使用 Email 當主鍵</td></tr>
+                  <tr><td><code>EntraObjectId</code></td><td>nvarchar(64)</td><td>是</td><td>唯一索引，對應 Microsoft 身分</td></tr>
+                  <tr><td><code>Email</code></td><td>nvarchar(256)</td><td>是</td><td>正規化後建立索引</td></tr>
+                  <tr><td><code>DisplayName</code></td><td>nvarchar(100)</td><td>是</td><td>顯示姓名</td></tr>
+                  <tr><td><code>OrganizationUnitId</code></td><td>uniqueidentifier</td><td>是</td><td>外鍵至部門</td></tr>
+                  <tr><td><code>ManagerId</code></td><td>uniqueidentifier</td><td>否</td><td>外鍵至 Users；總經理可為空</td></tr>
+                  <tr><td><code>IsActive</code></td><td>bit</td><td>是</td><td>停用後不可登入或被指派</td></tr>
+                  <tr><td><code>OrganizationUnits.ParentId</code></td><td>uniqueidentifier</td><td>否</td><td>建立公司部門階層</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card table-wrap">
+              <table>
+                <thead><tr><th colspan="4"><code>FormRequests</code></th></tr><tr><th>欄位</th><th>SQL 型別</th><th>必填</th><th>規則</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Id</code></td><td>uniqueidentifier</td><td>是</td><td>主鍵</td></tr>
+                  <tr><td><code>RequestNo</code></td><td>nvarchar(24)</td><td>是</td><td>唯一；例 LEV-202607-0001</td></tr>
+                  <tr><td><code>RequestType</code></td><td>varchar(20)</td><td>是</td><td>Leave／Purchase</td></tr>
+                  <tr><td><code>ApplicantId</code></td><td>uniqueidentifier</td><td>是</td><td>申請人快照來源</td></tr>
+                  <tr><td><code>DepartmentId</code></td><td>uniqueidentifier</td><td>是</td><td>送出當下的部門</td></tr>
+                  <tr><td><code>Status</code></td><td>varchar(20)</td><td>是</td><td>Draft／InReview／Approved 等</td></tr>
+                  <tr><td><code>CurrentVersion</code></td><td>int</td><td>是</td><td>從 1 開始；退回修改後加 1</td></tr>
+                  <tr><td><code>RowVersion</code></td><td>rowversion</td><td>是</td><td>樂觀鎖</td></tr>
+                  <tr><td><code>CreatedAtUtc</code></td><td>datetime2</td><td>是</td><td>資料庫一律保存 UTC</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card table-wrap">
+              <table>
+                <thead><tr><th colspan="4">請假／請購業務資料</th></tr><tr><th>欄位</th><th>SQL 型別</th><th>必填</th><th>規則</th></tr></thead>
+                <tbody>
+                  <tr><td><code>LeaveRequests.LeaveType</code></td><td>varchar(20)</td><td>是</td><td>允許清單驗證</td></tr>
+                  <tr><td><code>StartAt</code>／<code>EndAt</code></td><td>datetime2</td><td>是</td><td>EndAt 必須大於 StartAt</td></tr>
+                  <tr><td><code>LeaveHours</code></td><td>decimal(6,2)</td><td>是</td><td>由伺服器計算</td></tr>
+                  <tr><td><code>Reason</code></td><td>nvarchar(500)</td><td>是</td><td>去除前後空白</td></tr>
+                  <tr><td><code>DelegateUserId</code></td><td>uniqueidentifier</td><td>是</td><td>不可等於申請人</td></tr>
+                  <tr><td><code>PurchaseRequests.TotalAmount</code></td><td>decimal(18,2)</td><td>是</td><td>由明細加總，不接受前端結果</td></tr>
+                  <tr><td><code>PurchaseItems.Quantity</code></td><td>decimal(12,2)</td><td>是</td><td>必須大於 0</td></tr>
+                  <tr><td><code>UnitPrice</code></td><td>decimal(18,2)</td><td>是</td><td>大於等於 0</td></tr>
+                  <tr><td><code>LineTotal</code></td><td>decimal(18,2)</td><td>是</td><td>伺服器以 Quantity × UnitPrice 計算</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card table-wrap">
+              <table>
+                <thead><tr><th colspan="4"><code>ApprovalTasks</code>／<code>ApprovalActions</code></th></tr><tr><th>欄位</th><th>SQL 型別</th><th>必填</th><th>規則</th></tr></thead>
+                <tbody>
+                  <tr><td><code>ApprovalTasks.InstanceId</code></td><td>uniqueidentifier</td><td>是</td><td>外鍵至流程實例</td></tr>
+                  <tr><td><code>AssigneeId</code></td><td>uniqueidentifier</td><td>是</td><td>待辦索引第一欄</td></tr>
+                  <tr><td><code>Sequence</code></td><td>int</td><td>是</td><td>實際關卡順序</td></tr>
+                  <tr><td><code>Status</code></td><td>varchar(20)</td><td>是</td><td>Pending／Approved／Returned 等</td></tr>
+                  <tr><td><code>DueAtUtc</code></td><td>datetime2</td><td>否</td><td>用於逾期排序與通知</td></tr>
+                  <tr><td><code>RowVersion</code></td><td>rowversion</td><td>是</td><td>防止同時處理</td></tr>
+                  <tr><td><code>ApprovalActions.ActionType</code></td><td>varchar(20)</td><td>是</td><td>不可修改的動作類型</td></tr>
+                  <tr><td><code>ActorId</code>／<code>PrincipalId</code></td><td>uniqueidentifier</td><td>是／否</td><td>代理時同時記錄執行者與原責任人</td></tr>
+                  <tr><td><code>Comment</code></td><td>nvarchar(1000)</td><td>依動作</td><td>退回、駁回、轉簽必填</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card card-pad" style="margin-top:18px">
+            <h3>必要索引與資料約束</h3>
+            <div class="grid-2">
+              <ul class="checklist">
+                <li><code>UX_FormRequests_RequestNo</code> 唯一索引</li>
+                <li><code>IX_ApprovalTasks_Assignee_Status_DueAt</code> 待辦查詢索引</li>
+                <li><code>IX_FormRequests_Applicant_CreatedAt</code> 我的申請索引</li>
+                <li><code>IX_FormRequests_Department_Type_Status</code> 報表索引</li>
+              </ul>
+              <ul class="checklist">
+                <li>所有外鍵預設 Restrict，不連鎖刪除簽核歷程</li>
+                <li>PurchaseItems 使用 RequestId＋LineNo 唯一約束</li>
+                <li>ApprovalActions 採新增寫入，應用程式不提供 Update／Delete</li>
+                <li>所有金額與時數再次由伺服器計算及驗證</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout" style="margin-top:18px">
+            <strong>資料策略：</strong>請假與請購的核心欄位使用正式關聯式資料表；只有日後自訂表單的延伸欄位才使用 JSON。這可維持查詢、驗證與報表效能，也讓第一版的資料庫規則清楚可測。
+          </div>
+        </section>
+
+        <section id="api">
+          <div class="section-heading">
+            <div class="section-no">08</div>
+            <div><h2>API 與 C# 程式骨架</h2><p class="section-intro">API 採資源導向，簽核動作使用明確命令端點，避免用一般 Update 混淆權限與狀態規則。</p></div>
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead><tr><th>Method</th><th>Endpoint</th><th>用途</th></tr></thead>
+              <tbody>
+                <tr><td>POST</td><td><code>/api/requests</code></td><td>建立草稿</td></tr>
+                <tr><td>PUT</td><td><code>/api/requests/{id}</code></td><td>更新自己的草稿</td></tr>
+                <tr><td>POST</td><td><code>/api/requests/{id}/submit</code></td><td>驗證並送出申請</td></tr>
+                <tr><td>POST</td><td><code>/api/tasks/{id}/approve</code></td><td>同意目前工作項</td></tr>
+                <tr><td>POST</td><td><code>/api/tasks/{id}/return</code></td><td>退回並要求填寫原因</td></tr>
+                <tr><td>POST</td><td><code>/api/tasks/{id}/reject</code></td><td>駁回並結束流程</td></tr>
+                <tr><td>POST</td><td><code>/api/tasks/{id}/delegate</code></td><td>轉簽給允許的人員</td></tr>
+                <tr><td>GET</td><td><code>/api/tasks/inbox</code></td><td>取得登入者待辦</td></tr>
+                <tr><td>GET</td><td><code>/api/tasks/completed</code></td><td>取得登入者真正執行過的已辦</td></tr>
+                <tr><td>GET</td><td><code>/api/requests/{id}/timeline</code></td><td>取得流程與簽核歷程</td></tr>
+                <tr><td>GET / POST</td><td><code>/api/admin/forms</code></td><td>查詢或建立動態表單定義</td></tr>
+                <tr><td>POST</td><td><code>/api/admin/forms/{id}/versions</code></td><td>以既有表單建立新版本並綁定流程</td></tr>
+                <tr><td>POST</td><td><code>/api/admin/forms/{id}/versions/{versionId}/publish</code></td><td>發布表單版本並退役前一發布版本</td></tr>
+                <tr><td>GET</td><td><code>/api/forms/available</code></td><td>取得使用者可填寫的已發布動態表單</td></tr>
+                <tr><td>POST / GET / PUT</td><td><code>/api/dynamic-requests</code></td><td>建立、讀取與更新動態表單草稿</td></tr>
+                <tr><td>GET</td><td><code>/api/admin/email-notifications</code></td><td>管理員查詢通知與失敗原因</td></tr>
+                <tr><td>POST</td><td><code>/api/admin/email-notifications/{id}/retry</code></td><td>以 RowVersion 重新排程通知</td></tr>
+                <tr><td>GET</td><td><code>/api/admin/attachment-scans</code></td><td>管理員查詢掃描、感染與錯誤狀態</td></tr>
+                <tr><td>POST</td><td><code>/api/admin/attachment-scans/{id}/rescan</code></td><td>以 RowVersion 重新排程附件掃描</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 style="margin-top:24px">主要 Request／Response 契約</h3>
+          <div class="grid-2">
+            <pre class="code-block"><span class="code-label">POST · /api/leave-requests</span>{
+  "leaveType": "Sick",
+  "startAt": "2026-07-27T09:00:00+08:00",
+  "endAt": "2026-07-28T18:00:00+08:00",
+  "reason": "身體不適",
+  "delegateUserId": "8df2...a791",
+  "attachmentIds": ["aac1...3390"]
+}
+
+201 Created
+{
+  "id": "2bd9...4a12",
+  "requestNo": "LEV-202607-0001",
+  "status": "Draft",
+  "rowVersion": "AAAAAAAAB9E="
+}</pre>
+            <pre class="code-block"><span class="code-label">POST · /api/purchase-requests</span>{
+  "purpose": "開發電腦汰換",
+  "requiredDate": "2026-08-15",
+  "vendorName": "範例供應商",
+  "items": [{
+    "name": "筆記型電腦",
+    "specification": "32GB RAM",
+    "quantity": 2,
+    "unit": "台",
+    "unitPrice": 32000
+  }]
+}
+
+201 Created
+{
+  "requestNo": "PUR-202607-0001",
+  "totalAmount": 64000,
+  "requiresGeneralManager": true
+}</pre>
+            <pre class="code-block"><span class="code-label">POST · /api/tasks/{id}/approve</span>Headers
+  Idempotency-Key: 7f42...d110
+  If-Match: "AAAAAAAAB9E="
+
+{
+  "comment": "同意，請依需求日期辦理"
+}
+
+200 OK
+{
+  "requestStatus": "InReview",
+  "taskStatus": "Approved",
+  "nextTaskId": "c331...97ab",
+  "replayed": false,
+  "rowVersion": "AAAAAAAAB9F="
+}</pre>
+            <pre class="code-block"><span class="code-label">RFC 7807 · ERROR</span>409 Conflict
+{
+  "type": "/problems/task-already-processed",
+  "title": "此待辦已被處理",
+  "status": 409,
+  "detail": "請重新整理以取得最新簽核歷程。",
+  "traceId": "00-f12a...",
+  "errors": {}
+}
+
+422 Validation Error
+{
+  "errors": {
+    "attachmentIds": [
+      "病假超過兩天必須上傳附件。"
+    ]
+  }
+}</pre>
+          </div>
+          <div class="card table-wrap" style="margin-top:18px">
+            <table>
+              <thead><tr><th>契約規則</th><th>統一做法</th></tr></thead>
+              <tbody>
+                <tr><td>時間</td><td>API 接受含時區的 ISO 8601；資料庫轉為 UTC；回應同時提供 UTC，畫面轉為 Asia/Taipei。</td></tr>
+                <tr><td>金額</td><td>JSON 使用數值型別；後端重新計算小計與總額，不信任前端傳入的計算結果。</td></tr>
+                <tr><td>分頁</td><td><code>?page=1&amp;pageSize=20</code>，pageSize 最大 100；回應包含 totalCount。</td></tr>
+                <tr><td>併發</td><td>更新與簽核要求 <code>If-Match</code> RowVersion；版本不同回傳 409。</td></tr>
+                <tr><td>冪等</td><td>同意、退回、駁回、轉簽要求 <code>Idempotency-Key</code>；同一使用者重送相同 Key 時回放原結果。</td></tr>
+                <tr><td>錯誤</td><td>採 Problem Details；400 格式錯誤、401 未登入、403 無權限、404 不存在、409 衝突、422 業務驗證失敗。</td></tr>
+                <tr><td>追蹤</td><td>所有回應帶 <code>traceId</code>，敏感錯誤不回傳 Stack Trace 或 SQL 資訊。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-2" style="margin-top:18px">
+            <div>
+              <pre class="code-block"><span class="code-label">C# · DOMAIN</span>public sealed class ApprovalTask
+{
+  public Guid Id { get; private set; }
+  public Guid AssigneeId { get; private set; }
+  public ApprovalTaskStatus Status { get; private set; }
+  public byte[] RowVersion { get; private set; } = [];
+
+  public ApprovalAction Approve(
+    Guid actorId, string? comment)
+  {
+    EnsurePending();
+    if (actorId != AssigneeId)
+      throw new ForbiddenException();
+
+    Status = ApprovalTaskStatus.Approved;
+    return ApprovalAction.Create(
+      Id, actorId, "Approve", comment);
+  }
+}</pre>
+            </div>
+            <div>
+              <pre class="code-block"><span class="code-label">C# · API</span>app.MapPost("/api/tasks/{id:guid}/approve",
+  async (Guid id, ApproveRequest body,
+         IApprovalService service,
+         ClaimsPrincipal user,
+         CancellationToken ct) =>
+  {
+    var actorId = user.GetUserId();
+    var result = await service.ApproveAsync(
+      id, actorId, body.Comment,
+      body.IdempotencyKey, ct);
+
+    return Results.Ok(result);
+  })
+  .RequireAuthorization("CanApprove")
+  .Produces&lt;ApprovalResult&gt;();</pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="security">
+          <div class="section-heading">
+            <div class="section-no">09</div>
+            <div><h2>權限、安全與稽核</h2><p class="section-intro">簽核系統的風險不只在「誰能登入」，更在於誰能查看、下載、代理與改變流程結果。</p></div>
+          </div>
+          <div class="grid-3">
+            <div class="card card-pad"><h3>身分與授權</h3><ul><li>OIDC／Entra ID／AD SSO</li><li>RBAC 加資料範圍授權</li><li>敏感操作可要求 MFA</li><li>代理簽核顯示原委託人</li></ul></div>
+            <div class="card card-pad"><h3>資料保護</h3><ul><li>TLS、資料庫與備份加密</li><li>附件防毒掃描與類型限制</li><li>防止水平越權（IDOR）</li><li>個資欄位遮罩與下載控管</li></ul></div>
+            <div class="card card-pad"><h3>稽核與可靠性</h3><ul><li>簽核紀錄採新增、不覆寫</li><li>伺服器統一使用 UTC</li><li>資料庫備份與還原演練</li><li>異常告警與關聯追蹤碼</li></ul></div>
+          </div>
+          <div class="card table-wrap" style="margin-top:18px">
+            <table>
+              <thead><tr><th>非功能需求</th><th>MVP 建議目標</th><th>驗證方式</th></tr></thead>
+              <tbody>
+                <tr><td>可用性</td><td>每月 99.5%（排除公告維護）</td><td>監控報表與故障紀錄</td></tr>
+                <tr><td>效能</td><td>95% 一般 API 於 2 秒內完成</td><td>壓力測試與 APM</td></tr>
+                <tr><td>容量</td><td>100 名帳號、50 人同時在線、每日 500 件以內</td><td>以尖峰登入、待辦查詢及同時簽核進行壓測</td></tr>
+                <tr><td>備份</td><td>RPO 24 小時、RTO 4 小時</td><td>定期還原演練</td></tr>
+                <tr><td>保留</td><td>簽核與稽核紀錄預設 7 年</td><td>依公司法務與產業規範確認</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="roadmap">
+          <div class="section-heading">
+            <div class="section-no">10</div>
+            <div><h2>開發路線與工作量</h2><p class="section-intro">以下為 3–5 人團隊、需求可快速確認的初步級距；不含外部 ERP 深度客製與既有資料清理。</p></div>
+          </div>
+          <div class="timeline">
+            <div class="phase"><div class="card"><time>WEEK 1–2</time><h3>探索與設計</h3><p>流程盤點、角色權限、畫面原型、資料模型、驗收案例。</p></div></div>
+            <div class="phase"><div class="card"><time>WEEK 3–7</time><h3>核心 MVP</h3><p>登入、表單、送出、逐級簽核、退回、待辦、歷程。</p></div></div>
+            <div class="phase"><div class="card"><time>WEEK 8–11</time><h3>管理與整合</h3><p>流程設定、代理、通知、報表、附件、稽核與組織同步。</p></div></div>
+            <div class="phase"><div class="card"><time>WEEK 12–16</time><h3>驗證與上線</h3><p>整合測試、資安檢查、UAT、教育訓練、資料準備與上線。</p></div></div>
+          </div>
+          <div class="grid-2" style="margin-top:24px">
+            <div class="card card-pad">
+              <h3>建議團隊</h3>
+              <ul><li>產品負責／流程分析：0.5–1 人</li><li>C# 後端工程師：1–2 人</li><li>前端／全端工程師：1 人</li><li>QA：0.5–1 人</li><li>UI/UX、DevOps、資安：兼任支援</li></ul>
+            </div>
+            <div class="card card-pad">
+              <h3>測試重點</h3>
+              <ul><li>狀態轉換與不同分流條件的單元測試</li><li>權限、越權、代理、重複送出整合測試</li><li>附件、通知失敗與背景重試測試</li><li>同時簽核的競態條件測試</li><li>正式使用者 UAT 與備份還原演練</li></ul>
+            </div>
+          </div>
+          <h3 style="margin-top:26px">C# Product Backlog</h3>
+          <div class="card table-wrap">
+            <table>
+              <thead><tr><th>優先級</th><th>Epic／工作項</th><th>完成定義</th><th>估算</th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge red">P0</span></td><td><strong>基礎方案</strong><br>Solution、分層專案、EF Core、設定與日誌</td><td>CI 可建置；Migration 可建立空資料庫；健康檢查可回應</td><td>3–4 人日</td></tr>
+                <tr><td><span class="badge red">P0</span></td><td><strong>Microsoft 365 登入</strong><br>OIDC、使用者同步、登出與停用檢查</td><td>公司帳號可登入；非授權租戶與停用帳號被拒絕</td><td>3–5 人日</td></tr>
+                <tr><td><span class="badge red">P0</span></td><td><strong>組織與主管</strong><br>部門、主管、角色、總經理及採購／人資群組</td><td>管理員可維護；系統能解析直屬主管與上一級主管</td><td>4–6 人日</td></tr>
+                <tr><td><span class="badge red">P0</span></td><td><strong>請假申請</strong><br>草稿、欄位驗證、附件規則、版本</td><td>六種假別可建立與送出；條件式附件規則有測試</td><td>5–7 人日</td></tr>
+                <tr><td><span class="badge red">P0</span></td><td><strong>請購申請</strong><br>多筆明細、金額計算、5 萬元分流</td><td>總額由後端計算；超過 5 萬元正確加入總經理</td><td>6–8 人日</td></tr>
+                <tr><td><span class="badge green">P0 完成</span></td><td><strong>簽核引擎</strong><br>產生關卡、略過重複人員、狀態轉換與多輪續簽</td><td>逐關啟用、核准結案、退回新輪次與駁回終止均已落地</td><td>已完成</td></tr>
+                <tr><td><span class="badge green">P0 完成</span></td><td><strong>待辦與簽核</strong><br>Inbox、已辦、同意、退回、駁回、轉簽與時間軸</td><td>資料權限、原因規則、樂觀鎖、冪等回放及轉簽責任均已實作</td><td>已完成</td></tr>
+                <tr><td><span class="badge green">P0 完成</span></td><td><strong>Email 通知</strong><br>Graph、Outbox、範本、背景租用、重試與失敗紀錄</td><td>簽核與待寄通知同交易提交；Graph 失敗不回滾簽核；管理員可查詢及重送</td><td>已完成</td></tr>
+                <tr><td><span class="badge green">P1 完成</span></td><td><strong>附件服務</strong><br>隔離、ClamAV、重試、安全下載、雜湊與路徑防護</td><td>只有 Clean 可下載與送簽；感染檔留在隔離區；管理員可查詢及重掃</td><td>已完成</td></tr>
+                <tr><td><span class="badge green">P1 完成</span></td><td><strong>查詢與歷程</strong><br>我的申請、已辦、流程時間軸與匯出</td><td>依類型、狀態、日期與關鍵字查詢；CSV 匯出遵守登入者資料範圍並具公式注入防護</td><td>已完成</td></tr>
+                <tr><td><span class="badge green">P1 完成</span></td><td><strong>稽核與管理</strong><br>Audit Log、Email 失敗、附件重掃與管理異動</td><td>敏感操作與簽核決策可追蹤；一般使用者不可查看管理紀錄</td><td>已完成</td></tr>
+                <tr><td><span class="badge green">P2</span></td><td><strong>上線準備</strong><br>IIS 部署、備份、監控、UAT 與操作手冊</td><td>完成還原演練、弱點檢查、UAT 簽核與回復方案</td><td>6–10 人日</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top:18px">
+            <strong>開發順序：</strong>P0 必須依「基礎 → 登入／組織 → 兩種申請 → 簽核引擎 → 待辦 → 通知」逐步完成。P1 可在簽核主線穩定後平行開發；每個工作項都必須同時交付自動化測試與 API 文件。
+          </div>
+        </section>
+
+        <section id="acceptance">
+          <div class="section-heading">
+            <div class="section-no">11</div>
+            <div><h2>MVP 驗收標準</h2><p class="section-intro">驗收應以可重現的業務情境描述，而不是只確認頁面「有做出來」。</p></div>
+          </div>
+          <div class="grid-2">
+            <div class="card card-pad">
+              <h3>主要成功情境</h3>
+              <ol>
+                <li>申請人可完成必填欄位與附件後送出。</li>
+                <li>系統依申請人部門及金額產生正確路徑。</li>
+                <li>每位簽核人只看到自己有權處理的待辦。</li>
+                <li>最後一關同意後，案件變成已核准並通知申請人。</li>
+                <li>完整歷程能呈現每一節點、人員、時間與意見。</li>
+              </ol>
+            </div>
+            <div class="card card-pad">
+              <h3>例外與防呆情境</h3>
+              <ol>
+                <li>非指派人員呼叫簽核 API 時回傳 403。</li>
+                <li>同一工作項重複送出不會產生兩次簽核。</li>
+                <li>退回後只允許申請人修改指定內容並保留舊版本。</li>
+                <li>流程設定發布後，既有案件不受新版影響。</li>
+                <li>通知服務暫時失敗時，簽核結果仍成功並可重試通知。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="decisions">
+          <div class="section-heading">
+            <div class="section-no">12</div>
+            <div><h2>已確認決策與下一步</h2><p class="section-intro">本輪需求訪談已完成第一版範圍決策；下列內容可直接轉成開發待辦與驗收案例。</p></div>
+          </div>
+          <div class="card card-pad">
+            <div class="decision"><div class="decision-no">D1</div><div><h4>範圍與規模</h4><p>全公司約 100 人使用，第一版只上線請假與請購，不串接 ERP 或 HR。</p></div></div>
+            <div class="decision"><div class="decision-no">D2</div><div><h4>登入與通知</h4><p>使用 Microsoft 365／Entra ID 單一登入；待辦、退回與完成結果使用 Email 通知。</p></div></div>
+            <div class="decision"><div class="decision-no">D3</div><div><h4>可設定簽核路徑</h4><p>流程管理員建立並發布版本，設定直屬主管、部門主管、最高組織主管或指定同仁等關卡；表單可選擇允許的流程。</p></div></div>
+            <div class="decision"><div class="decision-no">D4</div><div><h4>主管重複與主管申請</h4><p>相鄰關卡為同一人時自動略過；部門主管提出申請時送上一級主管，沒有上一級則送總經理。</p></div></div>
+            <div class="decision"><div class="decision-no">D5</div><div><h4>退回規則</h4><p>退回申請人補件，重新送出後從退回者所在關卡繼續，並保留每次修改版本。</p></div></div>
+            <div class="decision"><div class="decision-no">D6</div><div><h4>請假後續</h4><p>核准後通知人資但不增加人資簽核；特定假別或病假超過兩天要求附件。</p></div></div>
+            <div class="decision"><div class="decision-no">D7</div><div><h4>請購後續</h4><p>核准後建立採購待處理工作並通知採購人員，將「核准」與「執行採購」分成兩種責任。</p></div></div>
+            <div class="decision"><div class="decision-no">D8</div><div><h4>部署方式</h4><p>部署於公司 Windows Server，以 IIS 託管 ASP.NET Core；SQL Server、附件目錄、備份與監控一併規劃。</p></div></div>
+            <div class="decision"><div class="decision-no">D9</div><div><h4>通用流程條件</h4><p>流程條件採 FieldKey、Operator、ComparisonValue；金額只是請購表單可用欄位之一。發布後的新版本不影響已送出案件，退回重送仍使用原流程版本。</p></div></div>
+            <div class="decision"><div class="decision-no">D10</div><div><h4>混合式表單設計</h4><p>請假與請購保留專用資料模型及計算規則；其他需求由管理員建立動態表單。表單欄位、必填規則及流程綁定採版本發布，申請建立時鎖定表單版本，送出時鎖定流程版本。</p></div></div>
+          </div>
+          <div class="callout" style="margin-top:18px">
+            <strong>下一步：</strong>核心後端、請假／請購、可設定流程與動態表單設計器均已完成。下一個工作是 IIS 部署自動化、具真實 Entra 權限與 SQL Server 的端對端整合測試，以及正式使用者 UAT。
+          </div>
+        </section>
+      </div>
+
+      <footer>表單簽核系統規劃報告 · ASP.NET Core / C# · v2.4 已完成流程與動態表單設計器</footer>
+    </main>
+  </div>
+
+  <script>
+    const progress = document.getElementById('progress');
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    const links = [...document.querySelectorAll('.nav a')];
+    const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+    function updateProgress() {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${height > 0 ? window.scrollY / height : 0})`;
+    }
+    function updateActiveSection() {
+      let current = sections[0]?.id;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 140) current = section.id;
+      }
+      links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+    }
+    function closeMenu() {
+      sidebar.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    window.addEventListener('scroll', () => {
+      updateProgress();
+      updateActiveSection();
+    }, { passive: true });
+    menuToggle.addEventListener('click', () => {
+      const open = sidebar.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    links.forEach(link => link.addEventListener('click', closeMenu));
+    document.getElementById('topButton').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    updateProgress();
+    updateActiveSection();
+  </script>
+</body>
+</html>
