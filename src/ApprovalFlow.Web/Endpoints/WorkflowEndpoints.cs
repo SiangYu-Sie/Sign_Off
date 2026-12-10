@@ -17,10 +17,20 @@ public static class WorkflowEndpoints
         this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapGet("/api/workflows/available", async (
-            string formType,
+            string? formType,
             ApprovalFlowDbContext dbContext,
             CancellationToken cancellationToken) =>
         {
+            if (string.IsNullOrWhiteSpace(formType))
+            {
+                return Results.ValidationProblem(
+                    new Dictionary<string, string[]>
+                    {
+                        ["formType"] = ["請指定表單類型 formType。"]
+                    },
+                    statusCode: StatusCodes.Status400BadRequest);
+            }
+
             var definitions = await LoadDefinitions(dbContext)
                 .AsNoTracking()
                 .Where(x => x.FormType == formType && x.IsActive
@@ -66,16 +76,28 @@ public static class WorkflowEndpoints
         });
 
         admin.MapGet("/fields", async (
-            string formType,
+            string? formType,
             ApprovalFlowDbContext dbContext,
             CancellationToken cancellationToken) =>
-            Results.Ok((await GetFieldsAsync(
+        {
+            if (string.IsNullOrWhiteSpace(formType))
+            {
+                return Results.ValidationProblem(
+                    new Dictionary<string, string[]>
+                    {
+                        ["formType"] = ["請指定表單類型 formType。"]
+                    },
+                    statusCode: StatusCodes.Status400BadRequest);
+            }
+
+            return Results.Ok((await GetFieldsAsync(
                     formType, dbContext, cancellationToken))
                 .Select(x => new WorkflowFieldResponse(
                     x.Key,
                     x.DisplayName,
                     x.DataType,
-                    x.Operators))));
+                    x.Operators)));
+        });
 
         admin.MapPost("/", async (
             CreateWorkflowRequest body,
