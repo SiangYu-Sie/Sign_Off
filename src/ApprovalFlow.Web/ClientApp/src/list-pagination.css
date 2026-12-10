@@ -21,6 +21,27 @@
   gap: 8px;
 }
 
+/* 跳頁表單與「下一頁」是一組，不可拆散：整組保持同一行，
+   控制列其餘部分（每頁筆數、上一頁）可換行，避免整列溢出窄欄被切掉。 */
+.list-pagination form,
+.list-pagination-jump {
+  flex-wrap: nowrap;
+}
+
+.list-pagination-jump {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-width: 0;
+}
+
+.list-pagination .button,
+.list-pagination label {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .list-pagination input {
   width: 72px;
   min-height: 36px;
@@ -64,10 +85,6 @@
   }
 
   .list-pagination > div {
-    width: 100%;
-  }
-
-  .list-pagination > div > label {
     width: 100%;
   }
 }

@@ -361,6 +361,9 @@ function showApplication() {
   elements.boot.hidden = true;
   elements.welcome.hidden = true;
   elements.app.hidden = false;
+  // 登入頁在窄螢幕會把頁面捲動（登入按鈕在視窗下方），切換進應用程式時
+  // 捲動位置會被保留，導致置頂導覽蓋住工作台打卡面板頂部；進站時捲回頂部。
+  window.scrollTo(0, 0);
   elements.userName.textContent = state.me.displayName;
   elements.userDepartment.textContent =
     state.me.organizationUnitName ?? "尚未設定部門";
@@ -410,6 +413,9 @@ function navigate(view) {
     toast('需要 HR 出勤管理權限。', true); return;
   }
   state.activeView = view;
+  // 切換檢視時捲回頂部，避免上一個檢視的捲動位置被保留，
+  // 導致置頂導覽蓋住新檢視上方內容（例如工作台打卡面板）。
+  window.scrollTo(0, 0);
   document.querySelectorAll(".header-menu").forEach((menu) => {
     menu.classList.toggle("has-active", Boolean(menu.querySelector('[data-view="' + view + '"]')));
   });

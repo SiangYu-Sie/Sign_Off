@@ -10,9 +10,9 @@ export function paginationMarkup({ page, pageSize, totalCount }, count) {
     <div><label>每頁筆數 <select data-list-size aria-label="每頁筆數">${[20, 50, 100].map(size =>
       `<option value="${size}" ${size === pageSize ? 'selected' : ''}>${size} 筆</option>`).join('')}</select></label>
     <button class="button button-quiet" type="button" data-list-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>上一頁</button>
-    <form data-list-jump><label>第 <input type="number" name="page" aria-label="前往頁碼" min="1" max="${maxPage}" step="1" required value="${page}"> / ${maxPage} 頁</label>
+    <span class="list-pagination-jump"><form data-list-jump><label>第 <input type="number" name="page" aria-label="前往頁碼" min="1" max="${maxPage}" step="1" required value="${page}"> / ${maxPage} 頁</label>
     <button class="button button-quiet" type="submit">前往</button></form>
-    <button class="button button-quiet" type="button" data-list-page="${page + 1}" ${page >= maxPage ? 'disabled' : ''}>下一頁</button></div>
+    <button class="button button-quiet" type="button" data-list-page="${page + 1}" ${page >= maxPage ? 'disabled' : ''}>下一頁</button></span></div>
   </nav>`;
 }
 
